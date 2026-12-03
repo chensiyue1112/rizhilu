@@ -2,81 +2,76 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7">
 <link rel="manifest" href="assets/manifest.json">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/sheep-64.png">
 <link rel="apple-touch-icon" href="assets/sheep-192.png">
-<title>日知录记账 v1.13.0</title>
+<title>日知录记账 v1.14.0</title>
 <style>
-/* === 日知录 Design System v1.13.0 — 静奢纸感 · 墨蓝 + 茶白 === */
+/* === 日知录 Design System v1.14.0 — iOS 风格 · 系统分组纸白 === */
 :root {
-    /* 底色：暖调纸白 + 冷调墨色 */
-    --bg-base: #F4F3EF;
+    /* 底色：iOS systemGroupedBackground */
+    --bg-base: #F2F2F7;
     --bg-layer: #FFFFFF;
-    --bg-hover: #F7F7F3;
-    --bg-active: #EFEFE9;
-    --bg-sidebar: rgba(255,255,255,0.97);
+    --bg-hover: rgba(120,120,128,0.08);
+    --bg-active: rgba(120,120,128,0.16);
+    --bg-sidebar: rgba(249,249,249,0.90);
 
-    /* 文字：墨色到灰阶 */
-    --text-primary: #1C242D;
-    --text-secondary: #5A6570;
-    --text-tertiary: #8C959F;
-    --text-muted: #AFB7BF;
+    /* 文字：iOS label / secondaryLabel / tertiaryLabel */
+    --text-primary: #1C1C1E;
+    --text-secondary: rgba(60,60,67,0.62);
+    --text-tertiary: rgba(60,60,67,0.40);
+    --text-muted: rgba(60,60,67,0.24);
 
-    /* 描边 */
-    --border-l1: rgba(28,36,45,0.055);
-    --border-l2: rgba(28,36,45,0.09);
-    --border-l3: rgba(28,36,45,0.15);
+    /* 描边：iOS separator 系列 */
+    --border-l1: rgba(60,60,67,0.12);
+    --border-l2: rgba(60,60,67,0.18);
+    --border-l3: rgba(60,60,67,0.28);
 
-    /* 主色：沉静墨蓝 */
-    --accent: #3B607D;
-    --accent-hover: #2E4F68;
-    --accent-light: #E9EFF4;
-    --accent-ring: rgba(59,96,125,0.16);
+    /* 主色：iOS systemBlue */
+    --accent: #007AFF;
+    --accent-hover: #0066D6;
+    --accent-light: rgba(0,122,255,0.10);
+    --accent-ring: rgba(0,122,255,0.18);
 
-    /* 语义色：低饱和青绿 / 陶红 / 赭黄 */
-    --pos: #2E7D6A;
-    --pos-light: #E8F2EF;
-    --neg: #B2584D;
-    --neg-light: #F8EDEB;
-    --warn: #A97C32;
+    /* 语义色：iOS systemGreen / systemRed / systemOrange */
+    --pos: #34C759;
+    --pos-light: rgba(52,199,89,0.12);
+    --neg: #FF3B30;
+    --neg-light: rgba(255,59,48,0.10);
+    --warn: #FF9500;
 
-    /* 圆角：克制、统一 */
+    /* 圆角：贴近 iOS inset grouped / control */
     --radius-sm: 8px;
-    --radius: 11px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
+    --radius: 10px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
     --radius-full: 999px;
 
-    /* 阴影：带一点暖灰，不用纯黑 */
-    --shadow-sm: 0 1px 2px rgba(28,36,45,0.03), 0 6px 18px -10px rgba(28,36,45,0.12);
-    --shadow-md: 0 12px 34px -18px rgba(28,36,45,0.24);
-    --shadow-overlay: 0 28px 70px -26px rgba(28,36,45,0.38);
+    /* 阴影：iOS 轻阴影，不靠厚重投影 */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 24px -16px rgba(0,0,0,0.24);
+    --shadow-overlay: 0 24px 60px -20px rgba(0,0,0,0.32);
 
-    /* 缓动：慢进快出，减少生硬感 */
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-    --duration: 0.2s;
-    --dur-slow: 0.42s;
+    /* 缓动：Apple 式慢进快出 */
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --duration: 0.22s;
+    --dur-slow: 0.38s;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 canvas { display: block; }
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
     background: var(--bg-base);
-    background-image:
-        radial-gradient(75% 45% at 50% -8%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 62%),
-        radial-gradient(55% 32% at 100% 0%, rgba(59,96,125,0.055) 0%, rgba(59,96,125,0) 70%),
-        linear-gradient(180deg, #F7F6F2 0%, #F3F2EE 100%);
-    background-attachment: fixed;
     color: var(--text-primary);
-    font-size: 14.5px;
-    line-height: 1.58;
-    letter-spacing: 0.005em;
+    font-size: 15px;
+    line-height: 1.47;
+    letter-spacing: -0.01em;
     min-height: 100vh;
-    font-feature-settings: "tnum" 1, "cv11" 1;
+    font-feature-settings: "tnum" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -103,99 +98,108 @@ body {
 /* === 底部导航（唯一布局，PC 上同样生效） === */
 .sidebar {
     position: fixed; left: 0; right: 0; bottom: 0; top: auto;
-    width: 100%; height: 64px;
+    width: 100%; height: calc(56px + env(safe-area-inset-bottom, 0));
     display: flex; flex-direction: row; align-items: center;
-    background: var(--bg-sidebar);
+    background: transparent;
     border-top: 1px solid var(--border-l2);
-    box-shadow: 0 -10px 30px -18px rgba(28,36,45,0.22);
     z-index: 200;
-    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0));
+    padding: 0 8px env(safe-area-inset-bottom, 0);
+}
+.sidebar::before {
+    content: ''; position: absolute; inset: 0; z-index: 0;
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
 }
 .sidebar-nav {
-    position: relative;
+    position: relative; z-index: 1;
     flex: 1; display: flex; flex-direction: row; align-items: stretch;
     justify-content: space-around; gap: 0;
     width: 100%; max-width: 640px; margin: 0 auto;
     overflow: visible; padding: 0;
 }
-.nav-pill {
-    position: absolute; left: 0; top: 0; width: 0; height: 0;
-    border-radius: 12px; background: var(--accent-light);
-    opacity: 0; z-index: 0; pointer-events: none;
-    transition: transform 0.42s var(--ease), width 0.42s var(--ease), height 0.42s var(--ease), opacity 0.2s var(--ease);
-    will-change: transform, width;
-}
+.nav-pill { display: none; }
 .sidebar-nav > .sidebar-item { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; }
 .sidebar-item {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    min-width: 56px; padding: 7px 10px;
-    border-radius: 12px; cursor: pointer;
-    font-size: 10.5px; font-weight: 500; letter-spacing: 0.02em;
+    min-width: 44px; padding: 4px 6px;
+    border-radius: 8px; cursor: pointer;
+    font-size: 10px; font-weight: 500; letter-spacing: 0;
     color: var(--text-tertiary);
-    transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+    transition: color 0.2s var(--ease), transform 0.2s var(--ease);
     text-decoration: none; user-select: none;
 }
-.sidebar-item:active { transform: scale(0.96); }
-.sidebar-item.active { color: var(--accent); font-weight: 650; }
+.sidebar-item:active { transform: scale(0.94); }
+.sidebar-item.active { color: var(--accent); font-weight: 600; }
 .sidebar-nav > .sidebar-item.active { background: transparent; }
-.sidebar-item svg { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.72; color: currentColor; stroke-width: 1.8; transition: opacity 0.25s var(--ease), transform 0.32s var(--ease); }
-.sidebar-item.active svg { opacity: 1; transform: translateY(-0.5px); }
-/* 移动端更多抽屉 */
+.sidebar-item svg { width: 22px; height: 22px; flex-shrink: 0; opacity: 0.9; color: currentColor; stroke-width: 1.75; transition: transform 0.24s var(--ease); }
+.sidebar-item.active svg { transform: translateY(-0.5px); }
+/* 移动端更多抽屉：iOS 底部 action sheet 材质 */
 .more-overlay {
     display: block; position: fixed; inset: 0; z-index: 230;
-    background: rgba(22,28,35,0.28);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    background: rgba(0,0,0,0.28);
+    backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.3s var(--ease-soft), visibility 0.42s;
 }
 .more-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
 .more-drawer {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 240;
-    background: #FFFFFF; border: 1px solid var(--border-l1);
-    border-bottom: none; border-radius: 22px 22px 0 0;
+    background: rgba(255,255,255,0.86);
+    border-radius: 14px 14px 0 0;
     box-shadow: var(--shadow-overlay);
-    padding: 10px 12px calc(16px + env(safe-area-inset-bottom, 0));
-    transform: translateY(102%); transition: transform 0.38s var(--ease);
+    padding: 8px 10px calc(14px + env(safe-area-inset-bottom, 0));
+    transform: translateY(102%); transition: transform 0.42s var(--ease);
     max-height: 82vh; overflow-y: auto;
+    backdrop-filter: blur(30px) saturate(1.8);
+    -webkit-backdrop-filter: blur(30px) saturate(1.8);
     will-change: transform;
 }
+.more-drawer::before {
+    content: ''; display: block; width: 36px; height: 5px; border-radius: 3px;
+    background: rgba(60,60,67,0.18); margin: 2px auto 6px;
+}
 .more-drawer.open { transform: translateY(0); }
-.more-drawer-title { font-size: 11px; color: var(--text-tertiary); font-weight: 650; padding: 12px 12px 8px; letter-spacing: 0.08em; }
+.more-drawer-title { font-size: 13px; color: var(--text-secondary); font-weight: 600; padding: 10px 12px 6px; letter-spacing: 0; }
 /* 抽屉里的项一律横向排列（底部导航那套是竖向图标+文字，别混用） */
-.more-drawer .sidebar-item { flex-direction: row; justify-content: flex-start; gap: 10px; min-width: 0; padding: 13px 14px; border-radius: 11px; font-size: 14.5px; font-weight: 500; color: var(--text-secondary); transition: background 0.2s var(--ease-soft), color 0.2s var(--ease-soft); }
+.more-drawer .sidebar-item { flex-direction: row; justify-content: flex-start; gap: 10px; min-width: 0; padding: 13px 14px; border-radius: 10px; font-size: 16px; font-weight: 400; color: var(--text-primary); transition: background 0.18s var(--ease-soft); }
 .more-drawer .sidebar-item:hover { background: var(--bg-hover); }
-.more-drawer .sidebar-item.active { color: var(--accent); background: var(--accent-light); font-weight: 600; }
+.more-drawer .sidebar-item.active { color: var(--accent); background: var(--accent-light); font-weight: 500; }
 /* 抽屉里的操作项（刷新/导出/导入）用 <button>，抹平按钮默认样式 */
 .drawer-btn { width: 100%; background: none; border: none; font-family: inherit; text-align: left; }
-.drawer-group-label { font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.08em; padding: 11px 14px 4px; }
-.more-drawer-ver { font-size: 10.5px; color: var(--text-muted); text-align: center; padding: 14px 0 8px; letter-spacing: 0.06em; }
+.drawer-group-label { font-size: 11px; color: var(--text-tertiary); font-weight: 600; letter-spacing: 0.04em; padding: 12px 14px 4px; }
+.more-drawer-ver { font-size: 11px; color: var(--text-muted); text-align: center; padding: 14px 0 8px; letter-spacing: 0; }
 
 /* === Main === */
-.main-wrap { margin-left: 0; min-height: 100vh; padding-bottom: 84px; }
-main { max-width: 640px; margin: 0 auto; padding: 18px 14px 28px; }
+.main-wrap { margin-left: 0; min-height: 100vh; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0)); }
+main { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0)) 16px 24px; }
 .section { display: none; }
 .section.active { display: block; animation: sectionIn var(--dur-slow) var(--ease) both; }
-#section-overview.active { display: flex; flex-direction: column; justify-content: flex-start; min-height: calc(100vh - 132px); }
+#section-overview.active { display: flex; flex-direction: column; justify-content: flex-start; min-height: calc(100vh - 120px); }
 @keyframes sectionIn {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(6px); }
     to   { opacity: 1; transform: translateY(0); }
+}
+.page-title {
+    font-size: 32px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.12;
+    margin: 2px 2px 16px; color: var(--text-primary);
 }
 
 /* === Card === */
 .card {
-    background: linear-gradient(180deg, #FFFFFF 0%, #FEFEFD 100%);
+    background: var(--bg-layer);
     border-radius: var(--radius-md);
-    border: 1px solid var(--border-l1);
+    border: none;
     box-shadow: var(--shadow-sm);
-    padding: 18px;
-    margin-bottom: 14px;
-    transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.3s var(--ease);
 }
 .card h3 {
-    font-size: 12.5px; font-weight: 650;
-    color: var(--text-secondary);
-    margin-bottom: 14px;
-    letter-spacing: 0.035em;
+    font-size: 17px; font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
 }
 @media (hover: hover) {
@@ -207,80 +211,83 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 14px 28px; }
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 .overview-card {
-    position: relative; overflow: hidden;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFB 100%);
+    position: relative;
+    background: var(--bg-layer);
     border-radius: var(--radius-md);
-    border: 1px solid var(--border-l1);
-    box-shadow: 0 1px 2px rgba(28,36,45,0.025), 0 10px 24px -20px rgba(28,36,45,0.28);
-    padding: 15px 15px 14px 18px;
+    border: none;
+    box-shadow: var(--shadow-sm);
+    padding: 14px 14px 13px;
     cursor: default;
-    animation: cardIn 0.55s var(--ease) both;
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    animation: cardIn 0.45s var(--ease) both;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.overview-card::before {
-    content: ''; position: absolute; left: 0; top: 15px; bottom: 15px;
-    width: 3px; border-radius: 0 3px 3px 0;
-    background: var(--text-muted); opacity: 0.42;
-}
-.overview-card.pos::before { background: var(--pos); opacity: 0.72; }
-.overview-card.neg::before { background: var(--neg); opacity: 0.72; }
-.overview-card.net::before { background: var(--accent); opacity: 0.8; }
-.overview-card:nth-child(1) { animation-delay: 0.02s; }
-.overview-card:nth-child(2) { animation-delay: 0.06s; }
-.overview-card:nth-child(3) { animation-delay: 0.10s; }
-.overview-card:nth-child(4) { animation-delay: 0.14s; }
-.overview-card:nth-child(5) { animation-delay: 0.18s; }
-.overview-card:nth-child(6) { animation-delay: 0.22s; }
+.overview-card:nth-child(1) { animation-delay: 0.01s; }
+.overview-card:nth-child(2) { animation-delay: 0.035s; }
+.overview-card:nth-child(3) { animation-delay: 0.06s; }
+.overview-card:nth-child(4) { animation-delay: 0.085s; }
+.overview-card:nth-child(5) { animation-delay: 0.11s; }
+.overview-card:nth-child(6) { animation-delay: 0.135s; }
 @keyframes cardIn {
-    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    from { opacity: 0; transform: translateY(6px) scale(0.99); }
     to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 @media (hover: hover) {
-    .overview-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .overview-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
 }
 .overview-card .oc-icon { display: none; }
 .overview-card .value {
-    font-size: 23px; font-weight: 700; color: var(--text-primary);
-    letter-spacing: -0.035em; line-height: 1.18;
+    font-size: 24px; font-weight: 700; color: var(--text-primary);
+    letter-spacing: -0.035em; line-height: 1.16;
     font-variant-numeric: tabular-nums;
 }
-.overview-card .label { font-size: 11px; color: var(--text-tertiary); margin-top: 5px; font-weight: 550; letter-spacing: 0.04em; }
+.overview-card .label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-secondary); margin-top: 5px; font-weight: 500; letter-spacing: 0;
+}
+.overview-card .label::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-muted); flex-shrink: 0;
+}
 .overview-card.pos .value { color: var(--pos); }
 .overview-card.neg .value { color: var(--neg); }
 .overview-card.net .value { color: var(--accent); }
+.overview-card.pos .label::before { background: var(--pos); }
+.overview-card.neg .label::before { background: var(--neg); }
+.overview-card.net .label::before { background: var(--accent); }
 .overview-charts .card { margin-bottom: 0; }
 
-/* === 概览顶部问候 === */
-.ov-hello { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+/* === 概览顶部问候：iOS large title === */
+.ov-hello { display: flex; align-items: center; gap: 12px; margin: 2px 0 14px; }
 .oh-text { flex: 1; min-width: 0; }
 .oh-date {
-    font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-    font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.16;
+    font-family: inherit;
+    font-size: 30px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.oh-sub { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.02em; }
+.oh-sub { font-size: 13px; color: var(--text-secondary); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
 .oh-btn {
-    flex-shrink: 0; min-height: 40px; padding: 0 16px;
-    border-radius: 11px; border: none;
+    flex-shrink: 0; min-height: 36px; padding: 0 16px;
+    border-radius: var(--radius-full); border: none;
     background: var(--accent);
-    color: #fff; font-size: 13px; font-weight: 600; font-family: inherit; letter-spacing: 0.02em;
-    box-shadow: 0 10px 22px -12px rgba(59,96,125,0.72); cursor: pointer;
-    transition: transform 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    color: #fff; font-size: 14px; font-weight: 600; font-family: inherit; letter-spacing: -0.01em;
+    box-shadow: 0 8px 18px -12px rgba(0,122,255,0.9); cursor: pointer;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), opacity 0.2s var(--ease);
 }
-.oh-btn:hover { background: var(--accent-hover); box-shadow: 0 14px 26px -12px rgba(59,96,125,0.8); }
-.oh-btn:active { transform: scale(0.975); }
+.oh-btn:hover { background: var(--accent-hover); }
+.oh-btn:active { transform: scale(0.96); opacity: 0.8; }
 
 /* === 月份切换 === */
-.month-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.month-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .month-input {
-    padding: 8px 10px; border: 1px solid var(--border-l2); border-radius: 10px;
-    background: #FCFCFA; font-size: 13.5px; font-family: inherit; color: var(--text-primary);
-    outline: none; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    padding: 7px 10px; border: none; border-radius: 8px;
+    background: rgba(118,118,128,0.12); font-size: 15px; font-family: inherit; color: var(--text-primary);
+    outline: none; transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
-.month-input:focus { border-color: var(--accent); background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
-.month-hint { font-size: 11.5px; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.month-input:focus { background: #FFFFFF; box-shadow: 0 0 0 3px var(--accent-ring); }
+.month-hint { font-size: 13px; color: var(--text-secondary); letter-spacing: 0; }
 
 /* === Form === */
 .form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
@@ -288,26 +295,26 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 14px 28px; }
 /* 表单里的保存/取消按钮撑满一行；其它位置（月份切换、表格内）按内容宽 */
 .form-actions .btn, .align-btn .btn { flex: 1 1 auto; }
 .form-row .form-actions { align-items: flex-end; }
-.form-group { display: flex; flex-direction: column; gap: 6px; }
-.form-group label { font-size: 11px; color: var(--text-tertiary); font-weight: 600; letter-spacing: 0.06em; }
+.form-group { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.form-group.open-layer { z-index: 30; }
+.form-group label { font-size: 13px; color: var(--text-secondary); font-weight: 400; letter-spacing: 0; }
 .form-group input, .form-group select, .form-group textarea {
     padding: 11px 12px;
-    border: 1px solid var(--border-l3);
+    border: none;
     border-radius: var(--radius);
     font-size: 15px;
     font-family: inherit;
     color: var(--text-primary);
-    background: #FCFCFA;
-    transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+    background: rgba(118,118,128,0.12);
+    transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     outline: none;
 }
-.form-group input:hover, .form-group select:hover, .form-group textarea:hover { border-color: #C5CCD3; }
+.form-group input:hover, .form-group select:hover, .form-group textarea:hover { background: rgba(118,118,128,0.16); }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    border-color: var(--accent);
     background: #FFFFFF;
     box-shadow: 0 0 0 3px var(--accent-ring);
 }
-.form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-muted); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-tertiary); }
 .form-group textarea { resize: vertical; min-height: 86px; }
 .form-actions { display: flex; align-items: flex-end; gap: 8px; }
 
@@ -315,22 +322,23 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 14px 28px; }
 .custom-select {
     position: relative; display: inline-flex; align-items: center; gap: 8px;
     padding: 11px 12px; min-width: 96px; width: fit-content;
-    border: 1px solid var(--border-l3); border-radius: var(--radius);
-    background: #FCFCFA; cursor: pointer; user-select: none;
+    border: none; border-radius: var(--radius);
+    background: rgba(118,118,128,0.12); cursor: pointer; user-select: none;
     font-size: 15px; line-height: 1.4; color: var(--text-primary);
-    transition: border-color 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
 .custom-select .sel-value, .custom-date .date-value { white-space: nowrap; }
-.custom-select:hover, .custom-date:hover { border-color: #C5CCD3; }
-.custom-select.open, .custom-date.open { border-color: var(--accent); background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
+.custom-select:hover, .custom-date:hover { background: rgba(118,118,128,0.16); }
+.custom-select.open, .custom-date.open { z-index: 20; background: #FFFFFF; box-shadow: 0 0 0 3px var(--accent-ring); }
 .custom-select .sel-arrow { font-size: 10px; color: var(--text-tertiary); transition: transform 0.25s var(--ease); }
 .custom-select.open .sel-arrow { transform: rotate(180deg); }
 .sel-options {
     position: absolute; top: calc(100% + 7px); left: 0; z-index: 320;
     min-width: 100%; max-height: 260px; overflow-y: auto;
-    background: rgba(255,255,255,0.99); border: 1px solid var(--border-l2);
-    border-radius: 13px; box-shadow: var(--shadow-overlay);
+    background: rgba(255,255,255,0.96); border: none;
+    border-radius: 14px; box-shadow: var(--shadow-overlay);
     padding: 5px;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     opacity: 0; visibility: hidden; pointer-events: none;
     transform: translateY(-5px) scale(0.985); transform-origin: top left;
     transition: opacity 0.18s var(--ease-soft), transform 0.24s var(--ease), visibility 0.18s;
@@ -338,23 +346,24 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 14px 28px; }
 .custom-select.open .sel-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
 .sel-option { padding: 11px 13px; white-space: nowrap; cursor: pointer; font-size: 15px; border-radius: 8px; transition: background 0.16s var(--ease-soft), color 0.16s var(--ease-soft); }
 .sel-option:hover { background: var(--bg-hover); }
-.sel-option.sel-active { color: var(--accent); font-weight: 600; background: var(--accent-light); }
+.sel-option.sel-active { color: var(--accent); font-weight: 500; background: var(--accent-light); }
 /* 自定义日期选择器 */
 .custom-date {
     position: relative; display: inline-flex; align-items: center; gap: 8px;
     padding: 11px 12px; width: fit-content; min-width: 0;
-    border: 1px solid var(--border-l3); border-radius: var(--radius);
-    background: #FCFCFA; cursor: pointer; user-select: none;
+    border: none; border-radius: var(--radius);
+    background: rgba(118,118,128,0.12); cursor: pointer; user-select: none;
     font-size: 15px; line-height: 1.4; color: var(--text-primary);
-    transition: border-color 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
 .custom-date .date-icon { display: inline-flex; color: var(--text-tertiary); }
 .date-panel {
     position: absolute; top: calc(100% + 7px); left: 0; z-index: 330;
     min-width: 100%; max-height: 300px; overflow-y: auto;
-    background: rgba(255,255,255,0.99); border: 1px solid var(--border-l2);
-    border-radius: 13px; box-shadow: var(--shadow-overlay);
+    background: rgba(255,255,255,0.96); border: none;
+    border-radius: 14px; box-shadow: var(--shadow-overlay);
     padding: 5px;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     opacity: 0; visibility: hidden; pointer-events: none;
     transform: translateY(-5px) scale(0.985); transform-origin: top left;
     transition: opacity 0.18s var(--ease-soft), transform 0.24s var(--ease), visibility 0.18s;
@@ -365,105 +374,102 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 14px 28px; }
     transition: background 0.16s var(--ease-soft), color 0.16s var(--ease-soft);
 }
 .date-opt:hover { background: var(--bg-hover); }
-.date-opt.sel-active { color: var(--accent); font-weight: 600; background: var(--accent-light); }
+.date-opt.sel-active { color: var(--accent); font-weight: 500; background: var(--accent-light); }
+.date-opt-extra { color: var(--accent); font-weight: 500; margin-bottom: 3px; border-bottom: 1px solid var(--border-l1); border-radius: 8px 8px 0 0; }
+.date-opt-extra.sel-active { border-bottom-color: var(--accent-ring); }
 
 /* === Buttons === */
 .btn {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 42px; padding: 8px 18px;
-    border: none; border-radius: var(--radius);
-    cursor: pointer; font-size: 13.5px; font-weight: 600;
-    font-family: inherit; line-height: 1.4; white-space: nowrap;
-    letter-spacing: 0.015em;
-    transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    min-height: 44px; padding: 8px 18px;
+    border: none; border-radius: 12px;
+    cursor: pointer; font-size: 15px; font-weight: 600;
+    font-family: inherit; line-height: 1.3; white-space: nowrap;
+    letter-spacing: -0.01em;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), opacity 0.2s var(--ease);
 }
-.btn:active { transform: scale(0.975); }
+.btn:active { transform: scale(0.97); opacity: 0.75; }
 .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
-.btn-save {
-    background: var(--accent);
-    color: #fff; box-shadow: 0 10px 22px -12px rgba(59,96,125,0.7);
-}
-.btn-save:hover { background: var(--accent-hover); box-shadow: 0 14px 26px -12px rgba(59,96,125,0.8); }
-.btn-cancel { background: #FCFCFA; color: var(--text-secondary); border: 1px solid var(--border-l2); }
-.btn-cancel:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-l3); }
-.btn-danger { background: transparent; color: var(--neg); border: 1px solid rgba(178,88,77,0.26); font-size: 12px; min-height: 34px; padding: 5px 12px; }
-.btn-danger:hover { background: var(--neg-light); border-color: rgba(178,88,77,0.4); }
-.btn-sm { font-size: 12.5px; min-height: 34px; padding: 6px 14px; }
+.btn-save { background: var(--accent); color: #fff; }
+.btn-save:hover { background: var(--accent-hover); }
+.btn-cancel { background: rgba(118,118,128,0.12); color: var(--text-primary); border: none; }
+.btn-cancel:hover { background: rgba(118,118,128,0.18); }
+.btn-danger { background: transparent; color: var(--neg); border: none; font-size: 13px; min-height: 32px; padding: 5px 10px; }
+.btn-danger:hover { background: var(--neg-light); }
+.btn-sm { font-size: 13px; min-height: 34px; padding: 6px 12px; }
 /* 表格里的按钮别撑满单元格，两个并排才好看 */
 td .btn { width: auto; }
 
 /* === Table === */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th {
-    text-align: left; padding: 11px 10px;
-    color: var(--text-tertiary); font-weight: 600;
-    font-size: 10.5px;
+    text-align: left; padding: 10px 8px;
+    color: var(--text-secondary); font-weight: 500;
+    font-size: 12px;
     border-bottom: 1px solid var(--border-l2);
     white-space: nowrap; background: transparent;
-    letter-spacing: 0.055em;
+    letter-spacing: 0;
 }
-td { padding: 12px 10px; border-bottom: 1px solid var(--border-l1); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-tbody tr:nth-child(even) td { background: rgba(247,247,243,0.55); }
+td { padding: 12px 8px; border-bottom: 1px solid var(--border-l1); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 tbody tr:last-child td { border-bottom: none; }
 /* 表格日期下的时间小字 */
-.cell-time { font-size: 10px; color: var(--text-muted); line-height: 1.3; margin-top: 2px; letter-spacing: 0.02em; }
-tbody tr { transition: background 0.18s var(--ease-soft); }
+.cell-time { font-size: 11px; color: var(--text-tertiary); line-height: 1.3; margin-top: 1px; letter-spacing: 0; }
+tbody tr { transition: background 0.16s var(--ease-soft); }
 tbody tr:hover td { background: var(--bg-hover); }
-.amount-plus { color: var(--pos); font-weight: 650; }
-.amount-minus { color: var(--neg); font-weight: 650; }
+.amount-plus { color: var(--pos); font-weight: 600; }
+.amount-minus { color: var(--neg); font-weight: 600; }
 /* === Mood === */
 .mood-picker { display: flex; gap: 8px; flex-wrap: wrap; }
 .mood-btn {
-    font-size: 28px; padding: 11px 15px; border: 1px solid var(--border-l2);
-    border-radius: 13px; background: #FCFCFA; cursor: pointer;
-    box-shadow: 0 1px 2px rgba(28,36,45,0.03);
-    transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), background 0.24s var(--ease), box-shadow 0.24s var(--ease);
+    font-size: 28px; padding: 11px 15px; border: none;
+    border-radius: 12px; background: rgba(118,118,128,0.12); cursor: pointer;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
     line-height: 1;
 }
-.mood-btn:active { transform: scale(0.96); }
-.mood-btn.active { border-color: var(--accent); background: var(--accent-light); transform: scale(1.04); box-shadow: 0 0 0 3px var(--accent-ring); }
+.mood-btn:active { transform: scale(0.95); opacity: 0.8; }
+.mood-btn.active { background: var(--accent-light); transform: scale(1.03); box-shadow: 0 0 0 2px var(--accent); }
+.mood-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 0 1px; margin-bottom: 4px; font-size: 11px; color: var(--text-tertiary); text-align: center; }
 .mood-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .mood-day {
-    aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; font-size: 10px; color: var(--text-tertiary);
-    border: 1px solid var(--border-l1); background: var(--bg-hover); cursor: pointer;
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    aspect-ratio: 1; border-radius: 9px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 10px; color: var(--text-secondary);
+    border: 1px solid var(--border-l1); background: var(--bg-layer); cursor: pointer;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 .mood-day:active { transform: scale(0.94); }
-.mood-day.selected { outline: 1.5px solid var(--accent); outline-offset: -1.5px; box-shadow: 0 0 0 3px var(--accent-ring); }
+.mood-day.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
 .mood-day .emoji { font-size: 16px; line-height: 1.3; }
 .mood-day.empty { border: none; background: transparent; }
 .mood-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
-.mood-legend { display: flex; gap: 10px; margin-top: 12px; justify-content: flex-end; flex-wrap: wrap; font-size: 11px; color: var(--text-tertiary); }
+.mood-legend { display: flex; gap: 10px; margin-top: 12px; justify-content: flex-end; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
 
 /* === Weather === */
 .weather-picker { display: flex; gap: 8px; flex-wrap: wrap; }
 .weather-btn {
-    font-size: 25px; padding: 10px 12px; border: 1px solid var(--border-l2);
-    border-radius: 13px; background: #FCFCFA; cursor: pointer;
-    box-shadow: 0 1px 2px rgba(28,36,45,0.03);
-    transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), background 0.24s var(--ease), box-shadow 0.24s var(--ease);
+    font-size: 25px; padding: 10px 12px; border: none;
+    border-radius: 12px; background: rgba(118,118,128,0.12); cursor: pointer;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
     line-height: 1.2; min-width: 70px;
     text-align: center; font-family: inherit; color: var(--text-primary);
 }
-.weather-btn span { display: block; font-size: 11px; color: var(--text-secondary); font-weight: 550; margin-top: 4px; letter-spacing: 0.03em; }
-.weather-btn:active { transform: scale(0.96); }
-.weather-btn.active { border-color: var(--accent); background: var(--accent-light); transform: scale(1.02); box-shadow: 0 0 0 3px var(--accent-ring); }
+.weather-btn span { display: block; font-size: 12px; color: var(--text-secondary); font-weight: 400; margin-top: 4px; letter-spacing: 0; }
+.weather-btn:active { transform: scale(0.95); opacity: 0.8; }
+.weather-btn.active { background: var(--accent-light); transform: scale(1.02); box-shadow: 0 0 0 2px var(--accent); }
 
 /* === Electricity === */
 #elecSummary {
-    background: var(--bg-hover); border: 1px solid var(--border-l1);
-    padding: 13px 15px; border-radius: 13px;
-    margin-bottom: 12px; font-size: 12.5px; color: var(--text-secondary);
-    letter-spacing: 0.01em; line-height: 1.95;
+    background: rgba(118,118,128,0.08);
+    padding: 13px 15px; border-radius: 10px;
+    margin-bottom: 12px; font-size: 13px; color: var(--text-secondary);
+    letter-spacing: 0; line-height: 1.8;
 }
-#elecSummary strong { color: var(--text-primary); font-weight: 650; font-variant-numeric: tabular-nums; }
+#elecSummary strong { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
 .elec-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 14px; }
 .elec-stats > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .elec-stats > div.wide { grid-column: 1 / -1; }
-.elec-stats span { font-size: 10.5px; color: var(--text-tertiary); letter-spacing: 0.05em; }
-.elec-stats strong { font-size: 15px; line-height: 1.3; }
+.elec-stats span { font-size: 12px; color: var(--text-secondary); letter-spacing: 0; }
+.elec-stats strong { font-size: 16px; line-height: 1.3; }
 
 /* === 常用记账快捷条 === */
 .quick-chips {
@@ -474,67 +480,67 @@ tbody tr:hover td { background: var(--bg-hover); }
 .quick-chips:empty { display: none; }
 .quick-chip {
     flex: 0 0 auto; min-height: 34px; padding: 6px 14px; border-radius: var(--radius-full);
-    border: 1px solid var(--border-l2); background: #FCFCFA;
-    font-size: 12.5px; font-weight: 550; font-family: inherit; color: var(--text-secondary);
-    box-shadow: 0 1px 2px rgba(28,36,45,0.025); cursor: pointer; white-space: nowrap;
-    transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+    border: 1px solid var(--border-l1); background: var(--bg-layer);
+    font-size: 14px; font-weight: 500; font-family: inherit; color: var(--text-primary);
+    cursor: pointer; white-space: nowrap;
+    transition: transform 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease);
 }
-.quick-chip:hover { background: var(--accent-light); border-color: var(--accent-ring); color: var(--accent); }
-.quick-chip:active { transform: scale(0.97); }
+.quick-chip:hover { background: var(--accent-light); color: var(--accent); border-color: transparent; }
+.quick-chip:active { transform: scale(0.96); opacity: 0.75; }
 
 /* === 右下角"记一笔"悬浮按钮（让开底部导航） === */
 .fab {
-    position: fixed; right: max(16px, calc((100vw - 640px) / 2 + 16px)); bottom: calc(78px + env(safe-area-inset-bottom, 0)); z-index: 150;
-    height: 46px; padding: 0 19px; border-radius: 14px;
+    position: fixed; right: max(16px, calc((100vw - 640px) / 2 + 16px)); bottom: calc(70px + env(safe-area-inset-bottom, 0)); z-index: 150;
+    height: 46px; padding: 0 19px; border-radius: 23px;
     display: flex; align-items: center; justify-content: center;
-    background: var(--text-primary); color: #fff; border: none;
-    font-size: 13.5px; font-weight: 600; font-family: inherit; letter-spacing: 0.02em;
-    box-shadow: 0 16px 30px -14px rgba(28,36,45,0.65);
+    background: var(--accent); color: #fff; border: none;
+    font-size: 15px; font-weight: 600; font-family: inherit; letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px -10px rgba(0,122,255,0.75);
     cursor: pointer;
-    transition: transform 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), opacity 0.2s var(--ease);
 }
-.fab:hover { background: #2B3641; box-shadow: 0 20px 34px -14px rgba(28,36,45,0.72); }
-.fab:active { transform: scale(0.97); }
+.fab:hover { background: var(--accent-hover); }
+.fab:active { transform: scale(0.96); opacity: 0.8; }
 
 /* === 支出/收入列表：月份切换 + 搜索 === */
-.list-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.list-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .list-head .btn { width: auto; }                 /* .btn 默认 width:100%，这里要收窄 */
-.list-nav { padding: 5px 10px !important; font-size: 12px !important; }
-.list-month { min-width: 76px; text-align: center; font-size: 14.5px; font-weight: 600; color: var(--text-primary); letter-spacing: 0.01em; }
-.list-all { padding: 5px 10px !important; font-size: 12px !important; margin-left: auto; }
-.list-all.on { background: var(--accent-light); color: var(--accent); border-color: var(--accent-ring); font-weight: 600; }
-.list-sum { font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 11px; letter-spacing: 0.01em; }
+.list-nav { padding: 5px 10px !important; font-size: 13px !important; }
+.list-month { min-width: 76px; text-align: center; font-size: 17px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; }
+.list-all { padding: 5px 10px !important; font-size: 13px !important; margin-left: auto; }
+.list-all.on { background: var(--accent-light); color: var(--accent); border-color: transparent; font-weight: 600; }
+.list-sum { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; letter-spacing: 0; }
 .list-sum b { color: var(--text-primary); font-weight: 600; }
 .list-search {
-    width: 100%; margin-bottom: 11px; padding: 9px 12px;
-    border: 1px solid var(--border-l3); border-radius: var(--radius);
-    background: #FCFCFA; font-size: 13px; font-family: inherit;
+    width: 100%; margin-bottom: 10px; padding: 9px 12px;
+    border: none; border-radius: 10px;
+    background: rgba(118,118,128,0.12); font-size: 15px; font-family: inherit;
     color: var(--text-primary); outline: none; -webkit-appearance: none;
-    transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+    transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
-.list-search:focus { border-color: var(--accent); background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
+.list-search:focus { background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
 
 /* === 统计：支出总览（全部时间，独立页面） === */
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.all-exp-note { font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 10px; }
+.all-exp-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
 .stat-jump {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 13px 15px; margin-bottom: 14px;
-    background: #FCFCFA; border: 1px solid var(--border-l1);
-    border-radius: var(--radius-md); box-shadow: 0 1px 2px rgba(28,36,45,0.025);
-    font-size: 13px; color: var(--text-secondary); cursor: pointer;
-    transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    padding: 13px 15px; margin-bottom: 12px;
+    background: var(--bg-layer); border: none;
+    border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+    font-size: 15px; color: var(--text-primary); cursor: pointer;
+    transition: background 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.stat-jump:hover { background: #FFFFFF; box-shadow: var(--shadow-sm); }
-.stat-jump:active { transform: scale(0.995); background: var(--bg-hover); }
-.stat-jump-go { color: var(--accent); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+.stat-jump:hover { background: #FFFFFF; box-shadow: var(--shadow-md); }
+.stat-jump:active { transform: scale(0.99); background: var(--bg-hover); }
+.stat-jump-go { color: var(--accent); font-weight: 500; font-size: 14px; white-space: nowrap; }
 .all-exp-sum {
-    background: var(--bg-hover); border: 1px solid var(--border-l1); border-radius: 13px;
-    padding: 13px 15px; margin-bottom: 11px;
-    font-size: 12.5px; color: var(--text-secondary); line-height: 1.95;
+    background: rgba(118,118,128,0.08); border-radius: 10px;
+    padding: 13px 15px; margin-bottom: 10px;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.8;
 }
-.all-exp-sum strong { color: var(--text-primary); font-weight: 650; }
-.all-exp-sum .big { font-size: 18px; color: var(--neg); font-weight: 700; letter-spacing: -0.02em; }
+.all-exp-sum strong { color: var(--text-primary); font-weight: 600; }
+.all-exp-sum .big { font-size: 19px; color: var(--neg); font-weight: 700; letter-spacing: -0.02em; }
 /* 类内细项：超过一定高度内部滚动，不把页面拉太长 */
 .cat-detail-scroll { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
@@ -561,38 +567,38 @@ tbody tr:hover td { background: var(--bg-hover); }
     border-bottom: 1px solid var(--border-l1);
 }
 .cat-detail-box {
-    background: var(--bg-hover); border: 1px solid var(--border-l1); border-radius: 12px;
-    padding: 11px 13px; font-size: 12.5px;
+    background: rgba(118,118,128,0.07); border-radius: 10px;
+    padding: 11px 13px; font-size: 14px;
     animation: catDetailIn 0.26s var(--ease);
 }
-@keyframes catDetailIn { from { opacity: 0; transform: translateY(-6px) scale(0.995); } to { opacity: 1; transform: none; } }
+@keyframes catDetailIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .cat-detail-box .cat-detail-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-weight: 650; color: var(--text-primary); margin-bottom: 9px;
+    font-weight: 600; color: var(--text-primary); margin-bottom: 8px;
 }
 .cat-detail-item { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; color: var(--text-secondary); }
-.cat-detail-item .d { flex: 0 0 auto; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cat-detail-item .d { flex: 0 0 auto; color: var(--text-tertiary); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cat-detail-item .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-detail-item .a { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-primary); }
 
 /* === 每日页（心情+天气+描述） === */
-.day-label { font-size: 10.5px; color: var(--text-tertiary); font-weight: 650; margin-bottom: 7px; letter-spacing: 0.08em; }
+.day-label { font-size: 13px; color: var(--text-secondary); font-weight: 400; margin-bottom: 7px; letter-spacing: 0; }
 #dayNote {
     width: 100%; padding: 12px 13px; min-height: 76px; resize: vertical;
-    border: 1px solid var(--border-l3); border-radius: var(--radius);
-    background: #FCFCFA; font-size: 14.5px; font-family: inherit;
-    color: var(--text-primary); line-height: 1.65; outline: none;
-    transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+    border: none; border-radius: var(--radius);
+    background: rgba(118,118,128,0.12); font-size: 15px; font-family: inherit;
+    color: var(--text-primary); line-height: 1.55; outline: none;
+    transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
-#dayNote:focus { border-color: var(--accent); background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
-#dayNote::placeholder { color: var(--text-muted); }
-.day-hint { font-size: 11.5px; color: var(--text-tertiary); font-weight: 500; }
+#dayNote:focus { background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
+#dayNote::placeholder { color: var(--text-tertiary); }
+.day-hint { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
 .mood-day { position: relative; }
 .mood-day .w-emoji { position: absolute; top: 2px; right: 3px; font-size: 9px; line-height: 1; opacity: 0.9; }
 /* 底部导航红点：今天还没记心情/天气 */
 .sidebar-item.has-dot { position: relative; }
 .sidebar-item.has-dot::after {
-    content: ''; position: absolute; top: 5px; right: calc(50% - 15px);
+    content: ''; position: absolute; top: 3px; right: calc(50% - 14px);
     width: 7px; height: 7px; border-radius: 50%;
     background: var(--neg); box-shadow: 0 0 0 2px var(--bg-sidebar);
     animation: dotPulse 2.4s ease-in-out infinite;
@@ -604,83 +610,109 @@ tbody tr:hover td { background: var(--bg-hover); }
 /* 概览顶部「今日」提示条 */
 .today-strip {
     display: flex; align-items: center; gap: 10px;
-    padding: 13px 15px; margin-bottom: 14px;
-    background: #FCFCFA;
-    border: 1px solid var(--border-l1);
-    border-radius: 13px; box-shadow: 0 1px 2px rgba(28,36,45,0.025);
+    padding: 12px 14px; margin-bottom: 12px;
+    background: var(--bg-layer);
+    border: none;
+    border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
     cursor: pointer;
-    font-size: 13px; color: var(--text-secondary);
-    transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+    font-size: 15px; color: var(--text-primary);
+    transition: background 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.today-strip:hover { background: #FFF; box-shadow: var(--shadow-sm); }
-.today-strip .ts-emoji { font-size: 17px; line-height: 1; filter: saturate(.85); }
-.today-strip .ts-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-.today-strip .ts-go { color: var(--accent); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-.today-strip:active { transform: scale(0.995); background: var(--bg-hover); }
+.today-strip:hover { background: #FFFFFF; }
+.today-strip .ts-emoji { font-size: 18px; line-height: 1; }
+.today-strip .ts-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.today-strip .ts-go { color: var(--accent); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.today-strip:active { transform: scale(0.99); background: var(--bg-hover); }
 
 /* === Toast === */
 .toast {
     position: fixed; left: 50%; transform: translate(-50%, -14px) scale(0.98); top: 20px;
-    background: rgba(28,36,45,0.94); color: #fff;
-    padding: 12px 20px; border-radius: 12px; font-size: 13px;
+    background: rgba(28,28,30,0.86); color: #fff;
+    padding: 12px 20px; border-radius: 14px; font-size: 14px;
     z-index: 9999; opacity: 0;
-    transition: opacity 0.26s var(--ease-soft), transform 0.36s var(--ease);
+    transition: opacity 0.24s var(--ease-soft), transform 0.34s var(--ease);
     box-shadow: var(--shadow-overlay);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    font-weight: 550; letter-spacing: 0.015em; max-width: 88vw;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    font-weight: 500; letter-spacing: -0.01em; max-width: 88vw;
     pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
-.toast.success { background: rgba(28,36,45,0.94); }
-.toast.error { background: rgba(150,62,54,0.96); }
+.toast.success { background: rgba(28,28,30,0.86); }
+.toast.error { background: rgba(180,40,32,0.92); }
 
 /* === Modal === */
 .modal-overlay {
     display: flex; position: fixed; inset: 0;
-    background: rgba(22,28,35,0.30);
+    background: rgba(0,0,0,0.30);
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     z-index: 300; align-items: center; justify-content: center;
     opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity 0.28s var(--ease-soft), visibility 0.42s;
+    transition: opacity 0.26s var(--ease-soft), visibility 0.42s;
 }
 .modal-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
 .modal {
-    background: var(--bg-layer); border-radius: var(--radius-lg);
-    padding: 26px; max-width: 440px; width: 90%;
+    background: rgba(255,255,255,0.96); border-radius: 14px;
+    padding: 20px 0 0; max-width: calc(100vw - 56px); width: 300px;
     box-shadow: var(--shadow-overlay);
-    border: 1px solid var(--border-l1);
-    opacity: 0; transform: translateY(12px) scale(0.97);
-    transition: opacity 0.3s var(--ease-soft), transform 0.4s var(--ease);
+    border: none;
+    backdrop-filter: blur(30px) saturate(1.8);
+    -webkit-backdrop-filter: blur(30px) saturate(1.8);
+    opacity: 0; transform: translateY(10px) scale(0.97);
+    transition: opacity 0.28s var(--ease-soft), transform 0.38s var(--ease);
+    overflow: hidden;
 }
 .modal-overlay.show .modal { opacity: 1; transform: none; }
-.modal h4 { margin-bottom: 12px; font-size: 16px; font-weight: 650; color: var(--text-primary); letter-spacing: 0.01em; }
-.modal .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
+.modal h4 { margin-bottom: 4px; font-size: 17px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; text-align: center; padding: 0 18px; }
+.modal-message { font-size: 13px; color: var(--text-secondary); text-align: center; padding: 0 18px; margin-bottom: 4px; }
+.modal .btn-row { display: flex; flex-direction: column; gap: 0; margin-top: 16px; border-top: 1px solid var(--border-l1); }
+.modal .btn-row .btn {
+    width: 100%; min-height: 44px; border-radius: 0; border: none;
+    background: transparent; color: var(--accent);
+    font-size: 16px; font-weight: 400; box-shadow: none;
+    border-bottom: 1px solid var(--border-l1);
+}
+.modal .btn-row .btn:last-child { border-bottom: none; font-weight: 600; }
+.modal .btn-row .btn:hover { background: var(--bg-hover); }
+.modal .btn-row .btn:active { transform: none; opacity: 0.55; }
+.modal .btn-row .btn.destructive { color: var(--neg); }
 .hidden-input { display: none; }
 
-/* === Chart Toggle (概览) === */
-.chart-toggle {
-    padding: 7px 16px; border: none; border-radius: 9px;
-    font-size: 12px; font-weight: 550; cursor: pointer;
-    background: transparent; color: var(--text-tertiary);
-    transition: color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    font-family: inherit;
+/* === Chart Toggle：iOS 分段控件 === */
+.segmented {
+    position: relative; display: flex; padding: 2px;
+    background: rgba(118,118,128,0.12); border-radius: 9px;
 }
-.chart-toggle.active { background: #FFFFFF; color: var(--text-primary); box-shadow: 0 1px 2px rgba(28,36,45,0.06), 0 3px 10px -6px rgba(28,36,45,0.18); }
+.seg-thumb {
+    position: absolute; top: 2px; left: 2px;
+    width: calc(50% - 2px); height: calc(100% - 4px);
+    background: #FFFFFF; border-radius: 7px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12), 0 1px 1px rgba(0,0,0,0.04);
+    transition: transform 0.3s var(--ease);
+}
+.chart-toggle {
+    position: relative; z-index: 1;
+    padding: 6px 16px; border: none; border-radius: 7px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    background: transparent; color: var(--text-secondary);
+    transition: color 0.2s var(--ease);
+    font-family: inherit; flex: 1; white-space: nowrap;
+}
+.chart-toggle.active { background: transparent; color: var(--text-primary); font-weight: 600; box-shadow: none; }
 
 button:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* 图表入场：整体淡入上浮，比逐帧重绘更稳 */
-canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
+canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 @keyframes chartIn {
-    from { opacity: 0; transform: translateY(9px); }
+    from { opacity: 0; transform: translateY(6px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #D9D8D2; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #C7C6BF; }
+::-webkit-scrollbar-thumb { background: rgba(60,60,67,0.22); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(60,60,67,0.32); }
 
 /* === 手机端表单/表格布局（本项目只有手机端；上面的 :root 与组件样式已是手机观感） === */
 @media (max-width: 768px) {
@@ -691,8 +723,9 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
         align-items: start;
     }
     .form-row .form-actions { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 6px; align-items: center; justify-content: flex-end; }
-    .form-group { gap: 4px; min-width: 0; }
-    .form-group label { font-size: 12px; }
+    .page-title { font-size: 30px; margin-bottom: 14px; }
+    .form-group { gap: 5px; min-width: 0; }
+    .form-group label { font-size: 13px; }
     .form-group input, .form-group select, .form-group textarea {
         width: 100% !important; font-size: 16px; padding: 11px 12px; min-width: 0;
     }
@@ -722,7 +755,7 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
     #section-electricity .align-btn label { display: none; }
 
     /* 表格：固定列宽占满，操作列并排不换行 */
-    table { font-size: 12.5px; }
+    table { font-size: 13.5px; }
     th, td { padding: 9px 5px; }
     #expenseTable, #incomeTable { table-layout: fixed; }
     #expenseTable th, #incomeTable th,
@@ -740,13 +773,20 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
     #expenseTable td:last-child, #incomeTable td:last-child { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
     #expenseTable .btn-sm, #incomeTable .btn-sm { padding: 5px 7px; font-size: 11.5px; }
 
+    /* 财务表：7 列 + 日期不能换行，压缩字号和内边距，尽量一屏放下 */
+    #financeTable { font-size: 12.5px; }
+    #financeTable th, #financeTable td { padding: 9px 4px; white-space: nowrap; }
+    #financeTable th:first-child, #financeTable td:first-child { padding-left: 6px; }
+    #financeTable .btn-sm { padding: 5px 7px; font-size: 12px; }
+
     /* 心情 / 天气按钮均分一行 */
     .mood-btn { font-size: 26px; padding: 10px 4px; flex: 1; }
     .weather-btn { font-size: 22px; padding: 9px 6px; min-width: 0; flex: 1; }
+    .mood-weekdays { gap: 4px; }
     .mood-calendar { gap: 4px; }
     .mood-day .emoji { font-size: 14px; }
 
-    .modal { padding: 20px 16px; }
+    .modal { padding: 20px 0 0; }
 }
 
 /* 系统开启「减少动态效果」时，全部动画退化为即时切换 */
@@ -805,7 +845,7 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
         <button class="sidebar-item drawer-btn" onclick="exportData(); closeMore();">导出备份</button>
         <button class="sidebar-item drawer-btn" onclick="document.getElementById('importFile').click()">导入备份</button>
         <input type="file" id="importFile" class="hidden-input" accept=".json" onchange="importData(this)">
-        <div class="more-drawer-ver" id="appVersionM">v1.13.0</div>
+        <div class="more-drawer-ver" id="appVersionM">v1.14.0</div>
     </div>
 </nav>
 
@@ -842,7 +882,8 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
         <div class="card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
                 <h3 style="margin:0" id="overviewChartTitle">本月收入</h3>
-                <div style="display:flex;background:var(--bg-hover);border-radius:var(--radius);padding:3px">
+                <div class="segmented" id="ovChartSeg">
+                    <span class="seg-thumb" id="ovChartThumb" aria-hidden="true"></span>
                     <button id="toggleIncome" class="chart-toggle active" onclick="switchOvChart('income')">收入</button>
                     <button id="toggleExpense" class="chart-toggle" onclick="switchOvChart('expense')">支出</button>
                 </div>
@@ -854,8 +895,9 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 支出 ═══════════════ -->
 <section id="section-expense" class="section">
+    <h1 class="page-title">支出</h1>
     <div class="card" id="expenseCard">
-        <h3>新增支出</h3>
+        <h3>记一笔</h3>
         <div class="quick-chips" id="quickChips"></div>
         <div class="form-row" id="expenseForm">
             <div class="form-group"><label>日期</label>
@@ -906,8 +948,9 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 收入 ═══════════════ -->
 <section id="section-income" class="section">
+    <h1 class="page-title">收入</h1>
     <div class="card">
-        <h3>新增收入</h3>
+        <h3>记一笔</h3>
         <div class="quick-chips" id="incQuickChips"></div>
         <div class="form-row" id="incomeForm">
             <div class="form-group"><label>日期</label>
@@ -954,8 +997,9 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 发工资 ═══════════════ -->
 <section id="section-payday" class="section">
+    <h1 class="page-title">发工资</h1>
     <div class="card">
-        <h3>发工资记账</h3>
+        <h3>本月工资与伙食费</h3>
         <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.8">
             工资 → 本月<b style="color:var(--accent)">工资收入</b>（分类：工资，不计入概览图）<br>
             上月伙食费 → 上月支出（分类：餐饮，单笔超过 100 元自动计入大额支出、不计入概览图）<br>
@@ -972,7 +1016,14 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
             <div class="form-group"><label>本月工资</label><input type="number" id="paySalary" step="0.01" style="width:130px" placeholder="0.00"></div>
         </div>
         <div class="form-row" style="margin-top:10px">
-            <div class="form-group"><label>伙食费日期</label><input type="date" id="payMealDate"></div>
+            <div class="form-group"><label>伙食费日期</label>
+                <div class="custom-date" data-target="payMealDate" data-last-month="1" onclick="toggleDate(this)">
+                    <span class="date-value">选择日期</span>
+                    <span class="date-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                    <div class="date-panel"></div>
+                </div>
+                <input type="hidden" id="payMealDate" value="">
+            </div>
             <div class="form-group"><label>上月伙食费</label><input type="number" id="payMeal" step="0.01" style="width:130px" placeholder="0.00"></div>
         </div>
         <div class="form-actions" style="margin-top:14px">
@@ -984,8 +1035,9 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 <!-- ═══════════════ 纪录 ═══════════════ -->
 <!-- ═══════════════ 财务 ═══════════════ -->
 <section id="section-finance" class="section">
+    <h1 class="page-title">财务</h1>
     <div class="card">
-        <h3>新增财务快照</h3>
+        <h3>新增快照</h3>
         <div class="form-row">
             <div class="form-group"><label>日期</label><input type="date" id="fin_date" style="width:140px"></div>
             <div class="form-group"><label>流动资产</label><input type="number" id="fin_liquid" step="0.01" style="width:100px"></div>
@@ -1007,8 +1059,9 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 用电 ═══════════════ -->
 <section id="section-electricity" class="section">
+    <h1 class="page-title">用电</h1>
     <div class="card">
-        <h3>记录用电</h3>
+        <h3>抄表</h3>
         <div class="form-row">
             <div class="form-group"><label>日期</label><input type="date" id="elec_date" style="width:140px"></div>
             <div class="form-group"><label>电表读数</label><input type="number" id="elec_reading" step="0.1" style="width:120px" placeholder="0.0"></div>
@@ -1028,6 +1081,7 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 心情（合并天气 + 每日描述，v1.8.0 起） ═══════════════ -->
 <section id="section-mood" class="section">
+    <h1 class="page-title">心情</h1>
     <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
             <h3 style="margin:0;padding:0;border:none" id="dayTitleLabel">今天</h3>
@@ -1061,6 +1115,7 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
             <h3 style="margin:0;padding:0;border:none" id="dayMonthLabel"></h3>
             <button class="btn btn-cancel btn-sm" onclick="dayNextMonth()">▶</button>
         </div>
+        <div class="mood-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="mood-calendar" id="dayCalendar"></div>
         <div class="mood-legend" id="dayLegend"></div>
     </div>
@@ -1068,12 +1123,13 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 统计 ═══════════════ -->
 <section id="section-stats" class="section">
-    <div class="form-row" style="margin-bottom:16px">
+    <h1 class="page-title">统计</h1>
+    <div class="form-row" style="margin-bottom:14px">
         <div class="form-group"><label>月份</label><input type="month" id="statsMonth" class="month-input" onchange="onStatsMonthChange(this.value)" style="width:160px"></div>
     </div>
     <div id="statsLoading" style="display:none;background:var(--bg-hover);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;font-size:13px;color:var(--text-secondary)">统计加载中，请稍候…</div>
     <div class="card">
-        <h3>支出分类占比 <span id="statsSummary" style="font-weight:400;font-size:12px;color:var(--text-muted);margin-left:6px"></span></h3>
+        <h3>支出分类占比 <span id="statsSummary" style="display:block;width:100%;font-weight:400;font-size:13px;color:var(--text-secondary);margin-top:-2px"></span></h3>
         <div style="display:flex;flex-direction:column;align-items:center;width:100%">
             <canvas id="statsDonut" style="width:100%;max-width:300px;height:220px"></canvas>
             <div id="statsDonutLegend" style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:8px;font-size:12px;color:var(--text-secondary)"></div>
@@ -1093,14 +1149,15 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 
 <!-- ═══════════════ 支出总览（全部时间，独立页面） ═══════════════ -->
 <section id="section-allexp" class="section">
+    <h1 class="page-title">支出总览</h1>
     <div class="card">
         <div class="card-head">
-            <h3 style="margin:0">支出总览</h3>
+            <h3 style="margin:0">全部时间</h3>
             <button class="btn btn-cancel btn-sm" onclick="loadAllExpenseOverview(true)" title="刷新" aria-label="刷新">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 1 0 .2 2"/><path d="M20 4v7h-7"/></svg>
             </button>
         </div>
-        <div class="all-exp-note">统计全部时间的支出，不受月份限制</div>
+        <div class="all-exp-note">按分类汇总全部支出，点分类展开明细</div>
         <div id="allExpSummary" class="all-exp-sum"></div>
         <div class="table-wrap" id="allExpTable"></div>
     </div>
@@ -1114,11 +1171,11 @@ canvas.chart-in { animation: chartIn 0.62s var(--ease) both; }
 <div class="modal-overlay" id="importModal">
     <div class="modal">
         <h4>导入数据</h4>
-        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">选择导入模式：</p>
+        <p class="modal-message">选择导入模式：</p>
         <div class="btn-row">
-            <button class="btn btn-save" onclick="doImport('replace')">替换全部数据</button>
-            <button class="btn btn-save" onclick="doImport('merge')">合并到现有数据</button>
-            <button class="btn btn-cancel" onclick="closeImportModal()">取消</button>
+            <button class="btn destructive" onclick="doImport('replace')">替换全部数据</button>
+            <button class="btn" onclick="doImport('merge')">合并到现有数据</button>
+            <button class="btn" onclick="closeImportModal()">取消</button>
         </div>
     </div>
 </div>
@@ -1135,14 +1192,14 @@ const STATE = {
 
 // Canvas 用的克制造型色板（与 CSS 变量保持一致）
 const PALETTE = {
-    income: '#2E7D6A',
-    expense: '#B2584D',
-    accent: '#3B607D',
-    grid: '#E8E7E1',
-    text: '#8C959F',
-    ink: '#1C242D',
+    income: '#34C759',
+    expense: '#FF3B30',
+    accent: '#007AFF',
+    grid: '#E5E5EA',
+    text: '#8E8E93',
+    ink: '#1C1C1E',
 };
-const DONUT_COLORS = ['#3B607D', '#5C7F99', '#7FA3B8', '#2E7D6A', '#A97C32', '#B2584D', '#8B7C9E', '#6E8E88'];
+const DONUT_COLORS = ['#007AFF', '#5AC8FA', '#34C759', '#FF9500', '#FF2D55', '#AF52DE', '#FFCC00', '#8E8E93'];
 
 // ═══════════════ 工具函数 ═══════════════
 function $(id) { return document.getElementById(id); }
@@ -1392,7 +1449,9 @@ function closeMore() {
 // ═══════════════ 自定义下拉 ═══════════════
 function toggleSel(el) {
     const isOpen = el.classList.toggle('open');
-    document.querySelectorAll('.custom-select.open').forEach(o => { if (o !== el) o.classList.remove('open'); });
+    const grp = el.closest('.form-group');
+    if (grp) grp.classList.toggle('open-layer', isOpen);
+    document.querySelectorAll('.custom-select.open').forEach(o => { if (o !== el) { o.classList.remove('open'); const g = o.closest('.form-group'); if (g) g.classList.remove('open-layer'); } });
     if (!isOpen) return;
     // 高亮当前选中项
     const val = document.getElementById(el.dataset.target).value;
@@ -1403,15 +1462,18 @@ function pickSel(opt) {
     document.getElementById(sel.dataset.target).value = opt.dataset.value;
     sel.querySelector('.sel-value').textContent = opt.textContent;
     sel.classList.remove('open');
+    const g = sel.closest('.form-group'); if (g) g.classList.remove('open-layer');
     sel.dispatchEvent(new Event('change', { bubbles: true }));
 }
 function closeAllSel() {
-    document.querySelectorAll('.custom-select.open').forEach(o => o.classList.remove('open'));
+    document.querySelectorAll('.custom-select.open').forEach(o => { o.classList.remove('open'); const g = o.closest('.form-group'); if (g) g.classList.remove('open-layer'); });
 }
 // ═══════════════ 自定义日期选择器 ═══════════════
 function toggleDate(el) {
     const isOpen = el.classList.toggle('open');
-    document.querySelectorAll('.custom-date.open').forEach(o => { if (o !== el) o.classList.remove('open'); });
+    const grp = el.closest('.form-group');
+    if (grp) grp.classList.toggle('open-layer', isOpen);
+    document.querySelectorAll('.custom-date.open').forEach(o => { if (o !== el) { o.classList.remove('open'); const g = o.closest('.form-group'); if (g) g.classList.remove('open-layer'); } });
     if (isOpen) {
         renderDatePanel(el);
     }
@@ -1420,10 +1482,21 @@ function renderDatePanel(el) {
     const panel = el.querySelector('.date-panel');
     const cur = el.dataset.cur || '';
     const now = new Date();
+    const seen = new Set();
     let h = '';
+    // 「发工资」的伙食费日期通常是上月末，单独给一个快捷项，省得翻日历
+    if (el.dataset.lastMonth === '1') {
+        const last = new Date(now.getFullYear(), now.getMonth(), 0);
+        const lds = dateStrOf(last);
+        seen.add(lds);
+        h += '<div class="date-opt date-opt-extra' + (lds === cur ? ' sel-active' : '') + '" data-date="' + lds + '" onclick="pickDate(this)">'
+            + (last.getMonth() + 1) + '月' + last.getDate() + '日 · 上月末</div>';
+    }
     for (let i = 0; i < 7; i++) {
         const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-        const ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const ds = dateStrOf(d);
+        if (seen.has(ds)) continue;
+        seen.add(ds);
         const label = (d.getMonth() + 1) + '月' + d.getDate() + '日';
         h += '<div class="date-opt' + (ds === cur ? ' sel-active' : '') + '" data-date="' + ds + '" onclick="pickDate(this)">' + label + '</div>';
     }
@@ -1436,10 +1509,11 @@ function pickDate(span) {
     document.getElementById(el.dataset.target).value = v;
     el.querySelector('.date-value').textContent = v.slice(5);
     el.classList.remove('open');
+    const g = el.closest('.form-group'); if (g) g.classList.remove('open-layer');
     el.dispatchEvent(new Event('change', { bubbles: true }));
 }
 function closeAllDate() {
-    document.querySelectorAll('.custom-date.open').forEach(o => o.classList.remove('open'));
+    document.querySelectorAll('.custom-date.open').forEach(o => { o.classList.remove('open'); const g = o.closest('.form-group'); if (g) g.classList.remove('open-layer'); });
 }
 function syncDateUI(id) {
     const input = document.getElementById(id);
@@ -1560,7 +1634,7 @@ function renderOverviewHello() {
     const d = new Date();
     const wd = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
     const el = $('ohDate');
-    if (el) el.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日 · ' + wd;
+    if (el) el.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日';
     const sub = $('ohSub');
     if (!sub) return;
     const today = todayStr();
@@ -1568,11 +1642,10 @@ function renderOverviewHello() {
     const incs = apiCache.incomes || _incData || [];
     const ne = exps.filter(r => r.date === today).length;
     const ni = incs.filter(r => r.date === today).length;
-    if (ne || ni) {
-        sub.textContent = '今天已记 ' + [ne ? ne + ' 笔支出' : '', ni ? ni + ' 笔收入' : ''].filter(Boolean).join(' · ');
-    } else {
-        sub.textContent = '今天还没记账';
-    }
+    const detail = (ne || ni)
+        ? '今天已记 ' + [ne ? ne + ' 笔支出' : '', ni ? ni + ' 笔收入' : ''].filter(Boolean).join(' · ')
+        : '今天还没记账';
+    sub.textContent = wd + ' · ' + detail;
 }
 
 // 顶部「＋ 记一笔」：直接跳到支出并聚焦金额（少一次翻页找表单）
@@ -1650,6 +1723,7 @@ async function loadOverview() {
         STATE._ovIncData = labels.map(k => days[k].inc);
         STATE._ovExpData = labels.map(k => days[k].exp);
         STATE._ovChart = 'income';
+        syncChartSeg();
         const ovLd = $('ovChartLoading'); if (ovLd) ovLd.style.display = 'none';
         drawOverviewChart('overviewChart', labels, [{ label: '收入', data: STATE._ovIncData, color: PALETTE.income }], '元');
     };
@@ -1662,11 +1736,18 @@ async function loadOverview() {
             ]);
             return { data, incomes, expenses, month };
         }, render);
-    } catch(e) { document.getElementById('overviewCards').innerHTML = '<div class="card" style="color:#B2584D">加载失败: ' + esc(e && e.message ? e.message : JSON.stringify(e)) + '</div>'; console.error('overview err:', e); }
+    } catch(e) { document.getElementById('overviewCards').innerHTML = '<div class="card" style="color:#FF3B30">加载失败: ' + esc(e && e.message ? e.message : JSON.stringify(e)) + '</div>'; console.error('overview err:', e); }
+}
+
+function syncChartSeg() {
+    const thumb = $('ovChartThumb');
+    if (!thumb) return;
+    thumb.style.transform = (STATE._ovChart === 'expense') ? 'translateX(100%)' : 'translateX(0)';
 }
 
 function switchOvChart(type) {
     STATE._ovChart = type;
+    syncChartSeg();
     document.querySelectorAll('.chart-toggle').forEach(b => {
         b.classList.remove('active');
     });
@@ -1683,6 +1764,29 @@ function playChartEnter(canvas) {
     canvas.classList.remove('chart-in');
     void canvas.offsetWidth;
     canvas.classList.add('chart-in');
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, Math.abs(h) / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+}
+
+function hexToRgba(hex, alpha) {
+    const h = String(hex || '').replace('#', '');
+    const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    const n = parseInt(full, 16);
+    if (isNaN(n)) return 'rgba(0,122,255,' + alpha + ')';
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + alpha + ')';
+}
+
+function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function drawOverviewChart(canvasId, labels, series, unit) {
@@ -1728,6 +1832,7 @@ function drawOverviewChart(canvasId, labels, series, unit) {
     });
 
     let activeBar = null;
+    let animToken = 0;
 
     // --- tooltip element (singleton) ---
     const parent = canvas.parentElement;
@@ -1737,12 +1842,19 @@ function drawOverviewChart(canvasId, labels, series, unit) {
     if (!tipEl) {
         tipEl = document.createElement('div');
         tipEl.className = '_tip';
-        tipEl.style.cssText = 'position:absolute;pointer-events:none;z-index:5;background:#1C242D;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity 0.12s ease;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-weight:500;letter-spacing:0.2px;';
+        tipEl.style.cssText = 'position:absolute;pointer-events:none;z-index:5;background:rgba(28,28,30,0.92);color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity 0.12s ease;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-weight:500;letter-spacing:0.2px;';
         parent.appendChild(tipEl);
     }
 
-    function draw(activeIdx) {
+    function draw(activeIdx, progress) {
+        const p = progress === undefined ? 1 : progress;
         ctx.clearRect(0, 0, W, H);
+
+        // 当前列的浅色底，hover 时整列更清楚
+        if (activeIdx !== null && activeIdx !== undefined) {
+            ctx.fillStyle = 'rgba(59,96,125,0.045)';
+            ctx.fillRect(xScale(activeIdx) - barWidth / 2 - 2, pad.top, barWidth + 4, ph);
+        }
 
         // Grid
         ctx.strokeStyle = PALETTE.grid; ctx.lineWidth = 1;
@@ -1770,7 +1882,7 @@ function drawOverviewChart(canvasId, labels, series, unit) {
         if (activeIdx !== null && activeIdx !== undefined) {
             const cx = xScale(activeIdx);
             ctx.save();
-            ctx.strokeStyle = 'rgba(59,130,246,0.5)';
+            ctx.strokeStyle = 'rgba(59,96,125,0.28)';
             ctx.lineWidth = 1.5;
             ctx.setLineDash([4, 3]);
             ctx.beginPath();
@@ -1780,27 +1892,46 @@ function drawOverviewChart(canvasId, labels, series, unit) {
             ctx.restore();
         }
 
-        // Draw bars
+        // Draw bars（圆角柱 + 入场生长）
         series.forEach((s, si) => {
             s.data.forEach((v, i) => {
                 if (v === 0) return;
                 const bx = xScale(i) - barWidth/2 + (si * barWidth/totalSeries);
                 const by = yScale(v);
-                const bh = pad.top + ph - by;
+                const fullH = pad.top + ph - by;
+                const bh = fullH * p;
+                if (bh <= 0.5) return;
+                const bw = Math.max(2, barWidth/totalSeries - 1);
                 ctx.fillStyle = s.color;
-                ctx.globalAlpha = (activeIdx === i) ? 1 : 0.85;
-                ctx.fillRect(bx, by, barWidth/totalSeries - 1, bh);
+                ctx.globalAlpha = (activeIdx === i) ? 1 : 0.88;
+                roundRectPath(ctx, bx, pad.top + ph - bh, bw, bh, Math.min(3, bw / 2));
+                ctx.fill();
                 ctx.globalAlpha = 1;
             });
         });
     }
 
-    // Initial draw
-    draw(null);
+    // 首次入场：柱子从 0 长到目标高度；减少动态效果时直接画完
+    function animateBars() {
+        if (prefersReducedMotion()) { draw(null); return; }
+        const token = ++animToken;
+        const start = performance.now();
+        const dur = 560;
+        function frame(t) {
+            if (token !== animToken) return;
+            const k = Math.min(1, (t - start) / dur);
+            const eased = 1 - Math.pow(1 - k, 3);
+            draw(null, eased);
+            if (k < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+    animateBars();
 
     // --- pointer/touch + mouse handler（触屏也能悬停看数值） ---
     canvas._ovHandler && canvas.removeEventListener('pointermove', canvas._ovHandler);
     canvas._ovHandler = function(e) {
+        animToken++;   // 用户开始 hover 时停止入场动画，立即画完整柱子
         const cr = canvas.getBoundingClientRect();
         const mx = e.clientX - cr.left;
         const my = e.clientY - cr.top;
@@ -2227,8 +2358,10 @@ function lastMonthLastDay() {
     return last.getFullYear() + '-' + pad2(last.getMonth() + 1) + '-' + pad2(last.getDate());
 }
 function initPayday() {
-    if (!$('paySalaryDate').value) { $('paySalaryDate').value = todayStr(); syncDateUI('paySalaryDate'); }
+    if (!$('paySalaryDate').value) $('paySalaryDate').value = todayStr();
     if (!$('payMealDate').value) $('payMealDate').value = lastMonthLastDay();
+    syncDateUI('paySalaryDate');
+    syncDateUI('payMealDate');
 }
 async function savePayday() {
     const sal = parseFloat($('paySalary').value) || 0;
@@ -2377,6 +2510,21 @@ function drawFinanceChart(labels, series) {
         ctx.fillText(String(l).slice(5), xScale(i), H - pad.bottom + 18);
     });
 
+    // 线下浅色渐变面积，给折线一点体积感
+    series.forEach(s => {
+        if (!s.data.length) return;
+        const fill = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
+        fill.addColorStop(0, hexToRgba(s.color, 0.16));
+        fill.addColorStop(1, hexToRgba(s.color, 0));
+        ctx.beginPath();
+        ctx.moveTo(xScale(0), pad.top + ph);
+        s.data.forEach((v, i) => ctx.lineTo(xScale(i), yScale(v)));
+        ctx.lineTo(xScale(s.data.length - 1), pad.top + ph);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+    });
+
     // Draw lines
     series.forEach(s => {
         ctx.strokeStyle = s.color;
@@ -2417,7 +2565,7 @@ function drawFinanceChart(labels, series) {
         wrap.className = '_hot';
         wrap.style.cssText = 'position:absolute;left:'+(h.x-40)+'px;top:'+(h.y-20)+'px;width:80px;height:40px;cursor:default;z-index:2;';
         const tip = document.createElement('div');
-        tip.style.cssText = 'display:none;position:absolute;left:8px;top:-32px;background:#1C242D;color:#fff;padding:5px 9px;border-radius:7px;font-size:12px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px -8px rgba(28,36,45,.5);';
+        tip.style.cssText = 'display:none;position:absolute;left:8px;top:-32px;background:rgba(28,28,30,0.92);color:#fff;padding:5px 9px;border-radius:7px;font-size:12px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px -8px rgba(28,36,45,.5);';
         const v = h.value >= 10000 ? (h.value/10000).toFixed(2)+'w' : h.value.toFixed(0);
         tip.innerHTML = '<span style="color:' + h.color + '">●</span> ' + h.label + ' <b>' + v + '</b><br><span style="font-size:10px;opacity:0.7">' + esc(h.date) + '</span>';
         wrap.appendChild(tip);
@@ -2714,7 +2862,7 @@ async function toggleCatDetail(tr) {
               + '</div>').join('')
             + '</div>';
     } catch (e) {
-        td.innerHTML = '<div class="cat-detail-box" style="color:#B2584D">明细加载失败：' + esc(e.message || e) + '</div>';
+        td.innerHTML = '<div class="cat-detail-box" style="color:#FF3B30">明细加载失败：' + esc(e.message || e) + '</div>';
     }
 }
 
@@ -2827,7 +2975,7 @@ function drawDonutChart(canvasId, items, total) {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, W, H);
     if (!items || items.length === 0 || total <= 0) {
-        ctx.fillStyle = '#AFB7BF'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#8E8E93'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('本月暂无支出数据', W/2, H/2);
         return;
     }
@@ -2848,7 +2996,7 @@ function drawDonutChart(canvasId, items, total) {
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
     ctx.fillStyle = PALETTE.ink; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('¥' + Math.round(total).toLocaleString('zh-CN'), cx, cy + 2);
-    ctx.fillStyle = '#AFB7BF'; ctx.font = '10px sans-serif';
+    ctx.fillStyle = '#8E8E93'; ctx.font = '10px sans-serif';
     ctx.fillText('总支出', cx, cy + 16);
     playChartEnter(canvas);
 }
@@ -2887,7 +3035,7 @@ function drawTrendChart(canvasId, labels, incData, expData) {
     if (!tipEl) {
         tipEl = document.createElement('div');
         tipEl.className = '_tip';
-        tipEl.style.cssText = 'position:absolute;pointer-events:none;z-index:5;background:#1C242D;color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity 0.12s ease;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-weight:500;letter-spacing:0.2px;';
+        tipEl.style.cssText = 'position:absolute;pointer-events:none;z-index:5;background:rgba(28,28,30,0.92);color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity 0.12s ease;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-weight:500;letter-spacing:0.2px;';
         parent.appendChild(tipEl);
     }
 
@@ -2964,8 +3112,8 @@ function drawTrendChart(canvasId, labels, incData, expData) {
             tipEl.style.left = Math.max(0, Math.min(tipX, W - tipEl.offsetWidth)) + 'px';
             tipEl.style.top = tipY + 'px';
             tipEl.innerHTML = '<div style="font-weight:600;margin-bottom:2px">' + labels[found] + '</div>' +
-                '<div style="color:#9CC3B8">收入 ¥' + fmtMoneyNum(incData[found]) + '</div>' +
-                '<div style="color:#D9A29B">支出 ¥' + fmtMoneyNum(expData[found]) + '</div>';
+                '<div style="color:#7CE3A8">收入 ¥' + fmtMoneyNum(incData[found]) + '</div>' +
+                '<div style="color:#FF8A80">支出 ¥' + fmtMoneyNum(expData[found]) + '</div>';
             tipEl.style.opacity = '1';
         } else {
             tipEl.style.opacity = '0';
@@ -2995,12 +3143,12 @@ function drawTrendChart(canvasId, labels, incData, expData) {
 // 原来「心情」「天气」是两个页面、还都折在"更多"抽屉里，导致经常忘记填；
 // 「纪录」几乎没在用。现在合并成底部导航上的一个「心情」页：心情 + 天气 + 多行描述。
 const MOOD_EMOJI = {1:'😞', 2:'🙁', 3:'😐', 4:'🙂', 5:'😄'};
-const MOOD_COLORS = {1:'#B25C5C', 2:'#C08A4E', 3:'#B7A94F', 4:'#7E9B5C', 5:'#4F8A6B'};
+const MOOD_COLORS = {1:'#FF3B30', 2:'#FF9500', 3:'#E0B400', 4:'#34C759', 5:'#30B0C7'};
 const WEATHER_OPTIONS = [
-    { key:'sunny',    emoji:'☀️', label:'晴天', color:'#D9B96A' },
-    { key:'cloudy',   emoji:'⛅',  label:'多云', color:'#A7BCCD' },
-    { key:'overcast', emoji:'☁️', label:'阴天', color:'#B9BEC4' },
-    { key:'rain',     emoji:'🌧️', label:'雨天', color:'#7F97AC' },
+    { key:'sunny',    emoji:'☀️', label:'晴天', color:'#FFCC00' },
+    { key:'cloudy',   emoji:'⛅',  label:'多云', color:'#5AC8FA' },
+    { key:'overcast', emoji:'☁️', label:'阴天', color:'#8E8E93' },
+    { key:'rain',     emoji:'🌧️', label:'雨天', color:'#007AFF' },
 ];
 const WEATHER_MAP = {};
 WEATHER_OPTIONS.forEach(o => { WEATHER_MAP[o.key] = o; });
