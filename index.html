@@ -7,9 +7,9 @@
 <link rel="manifest" href="assets/manifest.json">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/sheep-64.png">
 <link rel="apple-touch-icon" href="assets/sheep-192.png">
-<title>日知录记账 v1.14.0</title>
+<title>日知录记账 v1.14.1</title>
 <style>
-/* === 日知录 Design System v1.14.0 — iOS 风格 · 系统分组纸白 === */
+/* === 日知录 Design System v1.14.1 — iOS 风格 · 精简版 === */
 :root {
     /* 底色：iOS systemGroupedBackground */
     --bg-base: #F2F2F7;
@@ -91,8 +91,6 @@ body {
     0%, 100% { transform: translateY(0) rotate(-1.5deg); }
     50%      { transform: translateY(-3px) rotate(1.5deg); }
 }
-.sheep-empty { width: 44px; height: 44px; opacity: 0.72; margin-bottom: 8px; filter: saturate(.85); }
-.sheep-drawer { width: 22px; height: 22px; vertical-align: -5px; margin-right: 6px; }
 @media (prefers-reduced-motion: reduce) { .sheep-hero { animation: none; } }
 
 /* === 底部导航（唯一布局，PC 上同样生效） === */
@@ -160,7 +158,7 @@ body {
     background: rgba(60,60,67,0.18); margin: 2px auto 6px;
 }
 .more-drawer.open { transform: translateY(0); }
-.more-drawer-title { font-size: 13px; color: var(--text-secondary); font-weight: 600; padding: 10px 12px 6px; letter-spacing: 0; }
+.more-drawer-title { font-size: 13px; color: var(--text-secondary); font-weight: 600; padding: 10px 12px 6px; letter-spacing: 0; text-align: center; }
 /* 抽屉里的项一律横向排列（底部导航那套是竖向图标+文字，别混用） */
 .more-drawer .sidebar-item { flex-direction: row; justify-content: flex-start; gap: 10px; min-width: 0; padding: 13px 14px; border-radius: 10px; font-size: 16px; font-weight: 400; color: var(--text-primary); transition: background 0.18s var(--ease-soft); }
 .more-drawer .sidebar-item:hover { background: var(--bg-hover); }
@@ -287,10 +285,11 @@ main { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inse
     outline: none; transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
 .month-input:focus { background: #FFFFFF; box-shadow: 0 0 0 3px var(--accent-ring); }
-.month-hint { font-size: 13px; color: var(--text-secondary); letter-spacing: 0; }
+
 
 /* === Form === */
 .form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.payday-note { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
 .btn { width: auto; white-space: nowrap; }
 /* 表单里的保存/取消按钮撑满一行；其它位置（月份切换、表格内）按内容宽 */
 .form-actions .btn, .align-btn .btn { flex: 1 1 auto; }
@@ -419,6 +418,10 @@ tbody tr { transition: background 0.16s var(--ease-soft); }
 tbody tr:hover td { background: var(--bg-hover); }
 .amount-plus { color: var(--pos); font-weight: 600; }
 .amount-minus { color: var(--neg); font-weight: 600; }
+.empty-cell { text-align: center; padding: 28px 12px !important; color: var(--text-tertiary); font-size: 13px; }
+#expenseTable td.empty-cell, #incomeTable td.empty-cell, #financeTable td.empty-cell {
+    display: table-cell !important; white-space: normal !important; text-align: center;
+}
 /* === Mood === */
 .mood-picker { display: flex; gap: 8px; flex-wrap: wrap; }
 .mood-btn {
@@ -521,8 +524,7 @@ tbody tr:hover td { background: var(--bg-hover); }
 .list-search:focus { background: #FFF; box-shadow: 0 0 0 3px var(--accent-ring); }
 
 /* === 统计：支出总览（全部时间，独立页面） === */
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.all-exp-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+.card-head { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 8px; }
 .stat-jump {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 13px 15px; margin-bottom: 12px;
@@ -663,7 +665,6 @@ tbody tr:hover td { background: var(--bg-hover); }
 }
 .modal-overlay.show .modal { opacity: 1; transform: none; }
 .modal h4 { margin-bottom: 4px; font-size: 17px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; text-align: center; padding: 0 18px; }
-.modal-message { font-size: 13px; color: var(--text-secondary); text-align: center; padding: 0 18px; margin-bottom: 4px; }
 .modal .btn-row { display: flex; flex-direction: column; gap: 0; margin-top: 16px; border-top: 1px solid var(--border-l1); }
 .modal .btn-row .btn {
     width: 100%; min-height: 44px; border-radius: 0; border: none;
@@ -832,7 +833,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
     <!-- "更多"抽屉：低频页面 + 备份操作 -->
     <div class="more-overlay" id="moreOverlay" onclick="closeMore()"></div>
     <div class="more-drawer" id="moreDrawer">
-        <div class="more-drawer-title"><img class="sheep sheep-drawer" src="assets/sheep.svg" alt="">更多功能</div>
+        <div class="more-drawer-title">更多功能</div>
         <div class="drawer-group-label">记录</div>
         <a class="sidebar-item" data-tab="payday" onclick="switchTab('payday')">发工资</a>
         <a class="sidebar-item" data-tab="finance" onclick="switchTab('finance')">财务</a>
@@ -845,7 +846,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
         <button class="sidebar-item drawer-btn" onclick="exportData(); closeMore();">导出备份</button>
         <button class="sidebar-item drawer-btn" onclick="document.getElementById('importFile').click()">导入备份</button>
         <input type="file" id="importFile" class="hidden-input" accept=".json" onchange="importData(this)">
-        <div class="more-drawer-ver" id="appVersionM">v1.14.0</div>
+        <div class="more-drawer-ver" id="appVersionM">v1.14.1</div>
     </div>
 </nav>
 
@@ -868,7 +869,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
         <button class="btn btn-cancel btn-sm" onclick="ovPrevMonth()">◀</button>
         <input type="month" id="ovMonth" class="month-input" onchange="ovMonthChange()">
         <button class="btn btn-cancel btn-sm" onclick="ovNextMonth()">▶</button>
-        <span class="month-hint" id="ovRangeHint"></span>
     </div>
     <div class="overview-cards" id="overviewCards">
         <div class="overview-card pos"><div class="value">—</div><div class="label">本月收入</div></div>
@@ -897,7 +897,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <section id="section-expense" class="section">
     <h1 class="page-title">支出</h1>
     <div class="card" id="expenseCard">
-        <h3>记一笔</h3>
         <div class="quick-chips" id="quickChips"></div>
         <div class="form-row" id="expenseForm">
             <div class="form-group"><label>日期</label>
@@ -950,7 +949,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <section id="section-income" class="section">
     <h1 class="page-title">收入</h1>
     <div class="card">
-        <h3>记一笔</h3>
         <div class="quick-chips" id="incQuickChips"></div>
         <div class="form-row" id="incomeForm">
             <div class="form-group"><label>日期</label>
@@ -999,11 +997,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <section id="section-payday" class="section">
     <h1 class="page-title">发工资</h1>
     <div class="card">
-        <h3>本月工资与伙食费</h3>
-        <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.8">
-            工资 → 本月<b style="color:var(--accent)">工资收入</b>（分类：工资，不计入概览图）<br>
-            上月伙食费 → 上月支出（分类：餐饮，单笔超过 100 元自动计入大额支出、不计入概览图）<br>
-        </div>
+        <div class="payday-note">工资记入收入，伙食费记入上月支出</div>
         <div class="form-row">
             <div class="form-group"><label>工资日期</label>
                 <div class="custom-date" data-target="paySalaryDate" onclick="toggleDate(this)">
@@ -1037,7 +1031,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <section id="section-finance" class="section">
     <h1 class="page-title">财务</h1>
     <div class="card">
-        <h3>新增快照</h3>
         <div class="form-row">
             <div class="form-group"><label>日期</label><input type="date" id="fin_date" style="width:140px"></div>
             <div class="form-group"><label>流动资产</label><input type="number" id="fin_liquid" step="0.01" style="width:100px"></div>
@@ -1061,7 +1054,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <section id="section-electricity" class="section">
     <h1 class="page-title">用电</h1>
     <div class="card">
-        <h3>抄表</h3>
         <div class="form-row">
             <div class="form-group"><label>日期</label><input type="date" id="elec_date" style="width:140px"></div>
             <div class="form-group"><label>电表读数</label><input type="number" id="elec_reading" step="0.1" style="width:120px" placeholder="0.0"></div>
@@ -1127,7 +1119,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
     <div class="form-row" style="margin-bottom:14px">
         <div class="form-group"><label>月份</label><input type="month" id="statsMonth" class="month-input" onchange="onStatsMonthChange(this.value)" style="width:160px"></div>
     </div>
-    <div id="statsLoading" style="display:none;background:var(--bg-hover);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;font-size:13px;color:var(--text-secondary)">统计加载中，请稍候…</div>
+    <div id="statsLoading" style="display:none;background:var(--bg-hover);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;font-size:13px;color:var(--text-secondary);text-align:center">加载中…</div>
     <div class="card">
         <h3>支出分类占比 <span id="statsSummary" style="display:block;width:100%;font-weight:400;font-size:13px;color:var(--text-secondary);margin-top:-2px"></span></h3>
         <div style="display:flex;flex-direction:column;align-items:center;width:100%">
@@ -1137,7 +1129,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
         <div class="table-wrap" id="statsExpenseTable" style="margin-top:8px"></div>
     </div>
     <div class="stat-jump" onclick="switchTab('allexp')">
-        <span>想看全部时间的支出总览？</span><span class="stat-jump-go">去支出总览 ›</span>
+        <span>全部时间支出</span><span class="stat-jump-go">›</span>
     </div>
     <div class="card">
         <h3>近 6 个月收支趋势</h3>
@@ -1152,12 +1144,10 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
     <h1 class="page-title">支出总览</h1>
     <div class="card">
         <div class="card-head">
-            <h3 style="margin:0">全部时间</h3>
             <button class="btn btn-cancel btn-sm" onclick="loadAllExpenseOverview(true)" title="刷新" aria-label="刷新">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 1 0 .2 2"/><path d="M20 4v7h-7"/></svg>
             </button>
         </div>
-        <div class="all-exp-note">按分类汇总全部支出，点分类展开明细</div>
         <div id="allExpSummary" class="all-exp-sum"></div>
         <div class="table-wrap" id="allExpTable"></div>
     </div>
@@ -1171,7 +1161,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <div class="modal-overlay" id="importModal">
     <div class="modal">
         <h4>导入数据</h4>
-        <p class="modal-message">选择导入模式：</p>
         <div class="btn-row">
             <button class="btn destructive" onclick="doImport('replace')">替换全部数据</button>
             <button class="btn" onclick="doImport('merge')">合并到现有数据</button>
@@ -1642,10 +1631,8 @@ function renderOverviewHello() {
     const incs = apiCache.incomes || _incData || [];
     const ne = exps.filter(r => r.date === today).length;
     const ni = incs.filter(r => r.date === today).length;
-    const detail = (ne || ni)
-        ? '今天已记 ' + [ne ? ne + ' 笔支出' : '', ni ? ni + ' 笔收入' : ''].filter(Boolean).join(' · ')
-        : '今天还没记账';
-    sub.textContent = wd + ' · ' + detail;
+    const total = ne + ni;
+    sub.textContent = total ? wd + ' · 今天 ' + total + ' 笔' : wd;
 }
 
 // 顶部「＋ 记一笔」：直接跳到支出并聚焦金额（少一次翻页找表单）
@@ -1705,7 +1692,6 @@ async function loadOverview() {
             <div class="overview-card neg"><div class="value">${ovNum(data.large_expense, '-')}</div><div class="label">大额支出</div></div>
             <div class="overview-card ${bal < 0 ? 'neg' : 'net'}"><div class="value">${ovNum(data.balance, '+')}</div><div class="label">结余</div></div>
         `;
-        $('ovRangeHint').textContent = month === thisMonthStr() ? '本月' : month + ' 账单';
 
         // Aggregate by day for selected month（图表剔除工资收入与大额支出，避免突出）
         const [yy, mm] = month.split('-').map(Number);
@@ -2018,9 +2004,7 @@ function fmtMoney(v) { return '¥' + fmtMoneyNum(v); }
 
 // 空状态：小羊 + 一句话（比一行灰字有温度）
 function sheepEmpty(colspan, text) {
-    return '<tr><td colspan="' + colspan + '" style="text-align:center;padding:22px 12px;color:var(--text-tertiary)">'
-        + '<img class="sheep sheep-empty" src="assets/sheep.svg" alt="" width="46" height="46">'
-        + '<div style="font-size:13px">' + esc(text) + '</div></td></tr>';
+    return '<tr><td colspan="' + colspan + '" class="empty-cell">' + esc(text) + '</td></tr>';
 }
 
 // ═══════════ 常用记账快捷条：近 60 天最常记的「分类+描述」，点一下预填 ═══════════
@@ -2137,7 +2121,7 @@ function renderExpenseTable() {
         + (big > 0 && big < total ? ' ｜ 其中大额 ' + fmtMoney(big) : '');
     const tbody = document.querySelector('#expenseTable tbody');
     if (rows.length === 0) {
-        tbody.innerHTML = sheepEmpty(5, LIST_STATE.expense.q ? '没搜到匹配的支出' : '这个月还没有支出记录，小羊等你记一笔～');
+        tbody.innerHTML = sheepEmpty(5, LIST_STATE.expense.q ? '没有匹配的记录' : '本月还没有记录');
     } else {
         tbody.innerHTML = rows.map(r => `
             <tr>
@@ -2160,7 +2144,7 @@ function renderIncomeTable() {
     $('incomeTotal').innerHTML = listRangeText('income') + ' · <b>' + rows.length + '</b> 笔 · 合计 <b>' + fmtMoney(total) + '</b>';
     const tbody = document.querySelector('#incomeTable tbody');
     if (rows.length === 0) {
-        tbody.innerHTML = sheepEmpty(5, LIST_STATE.income.q ? '没搜到匹配的收入' : '这个月还没有收入记录');
+        tbody.innerHTML = sheepEmpty(5, LIST_STATE.income.q ? '没有匹配的记录' : '本月还没有记录');
     } else {
         tbody.innerHTML = rows.map(r => `
             <tr>
@@ -2430,7 +2414,7 @@ async function loadFinances() {
         </tr>`;
     }).join('');
     if (data.length === 0) {
-        tbody.innerHTML = sheepEmpty(7, '还没有财务快照，先记录一条资产数据吧');
+        tbody.innerHTML = sheepEmpty(7, '还没有快照');
     }
     };
     try {
@@ -2688,7 +2672,7 @@ async function loadElectricities() {
             </tr>`;
         }).join('');
         if (rows.length === 0) {
-            tbody.innerHTML = sheepEmpty(4, '该周期（' + range.title + '）还没有用电记录');
+            tbody.innerHTML = sheepEmpty(4, '这个周期还没有记录');
         }
 
         // 周期总用电 = 周期内各次抄表耗电之和 = 上周期末次抄表 → 本周期末次抄表
@@ -2892,7 +2876,7 @@ function renderAllExpOverview() {
     const rows = _allExpRows || [];
     if (!rows.length) {
         if (sum) sum.innerHTML = '';
-        el.innerHTML = '<table><tbody>' + sheepEmpty(4, '还没有支出记录') + '</tbody></table>';
+        el.innerHTML = '<table><tbody>' + sheepEmpty(4, '还没有记录') + '</tbody></table>';
         return;
     }
     const total = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
@@ -3305,13 +3289,13 @@ function renderTodayStrip() {
     const m = dayMood(todayStr()), w = dayWeather(todayStr());
     const wi = w ? WEATHER_MAP[w.weather] : null;
     if (!m && !w) {
-        box.innerHTML = '<span class="ts-emoji">📝</span><span class="ts-text">今天还没记心情和天气</span><span class="ts-go">去记录 ›</span>';
+        box.innerHTML = '<span class="ts-text">今天还没记心情和天气</span><span class="ts-go">去记录 ›</span>';
     } else {
         const parts = [];
         if (m) parts.push(MOOD_EMOJI[m.rating]);
         if (wi) parts.push(wi.emoji);
         const note = m && m.note ? m.note : '';
-        box.innerHTML = '<span class="ts-emoji">' + (parts.join(' ') || '📝') + '</span>'
+        box.innerHTML = (parts.length ? '<span class="ts-emoji">' + parts.join(' ') + '</span>' : '')
             + '<span class="ts-text">' + (note ? esc(note) : '今天已记录') + '</span>'
             + '<span class="ts-go">›</span>';
     }
