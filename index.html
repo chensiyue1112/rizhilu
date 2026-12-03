@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F2F2F7">
 <link rel="manifest" href="assets/manifest.json">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/sheep-64.png">
-<link rel="apple-touch-icon" href="assets/sheep-192.png">
-<title>日知录记账 v1.14.1</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/mark-64.png">
+<link rel="apple-touch-icon" href="assets/mark-192.png">
+<title>日知录记账 v1.15.0</title>
 <style>
-/* === 日知录 Design System v1.14.1 — iOS 风格 · 精简版 === */
+/* === 日知录 Design System v1.15.0 — iOS 系统灰 + 单一系统蓝 === */
 :root {
     /* 底色：iOS systemGroupedBackground */
     --bg-base: #F2F2F7;
@@ -20,41 +20,41 @@
 
     /* 文字：iOS label / secondaryLabel / tertiaryLabel */
     --text-primary: #1C1C1E;
-    --text-secondary: rgba(60,60,67,0.62);
-    --text-tertiary: rgba(60,60,67,0.40);
-    --text-muted: rgba(60,60,67,0.24);
+    --text-secondary: rgba(60,60,67,0.60);
+    --text-tertiary: rgba(60,60,67,0.34);
+    --text-muted: rgba(60,60,67,0.18);
 
-    /* 描边：iOS separator 系列 */
-    --border-l1: rgba(60,60,67,0.12);
-    --border-l2: rgba(60,60,67,0.18);
-    --border-l3: rgba(60,60,67,0.28);
+    /* 描边：iOS separator */
+    --border-l1: rgba(60,60,67,0.10);
+    --border-l2: rgba(60,60,67,0.16);
+    --border-l3: rgba(60,60,67,0.24);
 
-    /* 主色：iOS systemBlue */
+    /* 全站唯一强调色：iOS systemBlue */
     --accent: #007AFF;
     --accent-hover: #0066D6;
     --accent-light: rgba(0,122,255,0.10);
-    --accent-ring: rgba(0,122,255,0.18);
+    --accent-ring: rgba(0,122,255,0.16);
 
-    /* 语义色：iOS systemGreen / systemRed / systemOrange */
-    --pos: #34C759;
-    --pos-light: rgba(52,199,89,0.12);
-    --neg: #FF3B30;
-    --neg-light: rgba(255,59,48,0.10);
+    /* 数据不再用红绿：收入蓝、支出灰 */
+    --pos: #007AFF;
+    --pos-light: rgba(0,122,255,0.09);
+    --neg: #8E8E93;
+    --neg-light: rgba(142,142,147,0.10);
     --warn: #FF9500;
 
-    /* 圆角：贴近 iOS inset grouped / control */
+    /* 圆角 */
     --radius-sm: 8px;
     --radius: 10px;
     --radius-md: 12px;
     --radius-lg: 18px;
     --radius-full: 999px;
 
-    /* 阴影：iOS 轻阴影，不靠厚重投影 */
+    /* 阴影 */
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-md: 0 8px 24px -16px rgba(0,0,0,0.24);
+    --shadow-md: 0 8px 24px -16px rgba(0,0,0,0.22);
     --shadow-overlay: 0 24px 60px -20px rgba(0,0,0,0.32);
 
-    /* 缓动：Apple 式慢进快出 */
+    /* 缓动 */
     --ease: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
     --duration: 0.22s;
@@ -77,21 +77,6 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 ::selection { background: var(--accent-light); color: var(--accent-hover); }
-
-/* === 小羊 IP（Fluent Emoji · MIT） === */
-.sheep { display: inline-block; vertical-align: middle; object-fit: contain; }
-.sheep-hero {
-    width: 54px; height: 54px; flex-shrink: 0;
-    padding: 7px; border-radius: 50%;
-    background: radial-gradient(circle at 36% 28%, #FFFFFF 0%, #F4F2EB 66%, #E9E6DC 100%);
-    box-shadow: inset 0 0 0 1px rgba(28,36,45,0.06), 0 8px 20px -12px rgba(28,36,45,0.30);
-    animation: sheepBob 6s ease-in-out infinite;
-}
-@keyframes sheepBob {
-    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-    50%      { transform: translateY(-3px) rotate(1.5deg); }
-}
-@media (prefers-reduced-motion: reduce) { .sheep-hero { animation: none; } }
 
 /* === 底部导航（唯一布局，PC 上同样生效） === */
 .sidebar {
@@ -242,19 +227,9 @@ main { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inse
     font-variant-numeric: tabular-nums;
 }
 .overview-card .label {
-    display: flex; align-items: center; gap: 6px;
     font-size: 12px; color: var(--text-secondary); margin-top: 5px; font-weight: 500; letter-spacing: 0;
 }
-.overview-card .label::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--text-muted); flex-shrink: 0;
-}
-.overview-card.pos .value { color: var(--pos); }
-.overview-card.neg .value { color: var(--neg); }
-.overview-card.net .value { color: var(--accent); }
-.overview-card.pos .label::before { background: var(--pos); }
-.overview-card.neg .label::before { background: var(--neg); }
-.overview-card.net .label::before { background: var(--accent); }
+.overview-card.pos .value, .overview-card.neg .value, .overview-card.net .value { color: var(--text-primary); }
 .overview-charts .card { margin-bottom: 0; }
 
 /* === 概览顶部问候：iOS large title === */
@@ -393,7 +368,7 @@ main { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inse
 .btn-save:hover { background: var(--accent-hover); }
 .btn-cancel { background: rgba(118,118,128,0.12); color: var(--text-primary); border: none; }
 .btn-cancel:hover { background: rgba(118,118,128,0.18); }
-.btn-danger { background: transparent; color: var(--neg); border: none; font-size: 13px; min-height: 32px; padding: 5px 10px; }
+.btn-danger { background: transparent; color: var(--text-secondary); border: none; font-size: 13px; min-height: 32px; padding: 5px 10px; }
 .btn-danger:hover { background: var(--neg-light); }
 .btn-sm { font-size: 13px; min-height: 34px; padding: 6px 12px; }
 /* 表格里的按钮别撑满单元格，两个并排才好看 */
@@ -445,7 +420,7 @@ tbody tr:hover td { background: var(--bg-hover); }
 .mood-day .emoji { font-size: 16px; line-height: 1.3; }
 .mood-day.empty { border: none; background: transparent; }
 .mood-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
-.mood-legend { display: flex; gap: 10px; margin-top: 12px; justify-content: flex-end; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
+.mood-legend { display: flex; gap: 10px; margin-top: 12px; justify-content: center; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
 
 /* === Weather === */
 .weather-picker { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -542,7 +517,7 @@ tbody tr:hover td { background: var(--bg-hover); }
     font-size: 13px; color: var(--text-secondary); line-height: 1.8;
 }
 .all-exp-sum strong { color: var(--text-primary); font-weight: 600; }
-.all-exp-sum .big { font-size: 19px; color: var(--neg); font-weight: 700; letter-spacing: -0.02em; }
+.all-exp-sum .big { font-size: 19px; color: var(--text-primary); font-weight: 700; letter-spacing: -0.02em; }
 /* 类内细项：超过一定高度内部滚动，不把页面拉太长 */
 .cat-detail-scroll { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
@@ -602,7 +577,7 @@ tbody tr:hover td { background: var(--bg-hover); }
 .sidebar-item.has-dot::after {
     content: ''; position: absolute; top: 3px; right: calc(50% - 14px);
     width: 7px; height: 7px; border-radius: 50%;
-    background: var(--neg); box-shadow: 0 0 0 2px var(--bg-sidebar);
+    background: var(--accent); box-shadow: 0 0 0 2px var(--bg-sidebar);
     animation: dotPulse 2.4s ease-in-out infinite;
 }
 @keyframes dotPulse {
@@ -640,7 +615,7 @@ tbody tr:hover td { background: var(--bg-hover); }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 .toast.success { background: rgba(28,28,30,0.86); }
-.toast.error { background: rgba(180,40,32,0.92); }
+.toast.error { background: rgba(255,149,0,0.95); color: #1C1C1E; }
 
 /* === Modal === */
 .modal-overlay {
@@ -675,7 +650,7 @@ tbody tr:hover td { background: var(--bg-hover); }
 .modal .btn-row .btn:last-child { border-bottom: none; font-weight: 600; }
 .modal .btn-row .btn:hover { background: var(--bg-hover); }
 .modal .btn-row .btn:active { transform: none; opacity: 0.55; }
-.modal .btn-row .btn.destructive { color: var(--neg); }
+.modal .btn-row .btn.destructive { color: var(--warn); }
 .hidden-input { display: none; }
 
 /* === Chart Toggle：iOS 分段控件 === */
@@ -798,7 +773,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-    .sheep-hero { animation: none; }
 }
 </style>
 </head>
@@ -846,7 +820,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
         <button class="sidebar-item drawer-btn" onclick="exportData(); closeMore();">导出备份</button>
         <button class="sidebar-item drawer-btn" onclick="document.getElementById('importFile').click()">导入备份</button>
         <input type="file" id="importFile" class="hidden-input" accept=".json" onchange="importData(this)">
-        <div class="more-drawer-ver" id="appVersionM">v1.14.1</div>
+        <div class="more-drawer-ver" id="appVersionM">v1.15.0</div>
     </div>
 </nav>
 
@@ -857,7 +831,6 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
 <!-- ═══════════════ 概览 ═══════════════ -->
 <section id="section-overview" class="section active">
     <div class="ov-hello">
-        <img class="sheep sheep-hero" src="assets/sheep.svg" alt="小羊" width="58" height="58">
         <div class="oh-text">
             <div class="oh-date" id="ohDate">今天</div>
             <div class="oh-sub" id="ohSub"></div>
@@ -1134,7 +1107,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
     <div class="card">
         <h3>近 6 个月收支趋势</h3>
         <canvas id="statsTrendChart" style="width:100%;height:260px"></canvas>
-        <div style="display:flex;gap:16px;margin-top:8px;font-size:12px;color:var(--text-secondary);flex-wrap:wrap" id="statsTrendLegend"></div>
+        <div style="display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:12px;color:var(--text-secondary);flex-wrap:wrap" id="statsTrendLegend"></div>
     </div>
     <div class="card"><h3>收入分类</h3><div class="table-wrap" id="statsIncomeTable"></div></div>
 </section>
@@ -1181,14 +1154,14 @@ const STATE = {
 
 // Canvas 用的克制造型色板（与 CSS 变量保持一致）
 const PALETTE = {
-    income: '#34C759',
-    expense: '#FF3B30',
+    income: '#007AFF',
+    expense: '#8E8E93',
     accent: '#007AFF',
     grid: '#E5E5EA',
     text: '#8E8E93',
     ink: '#1C1C1E',
 };
-const DONUT_COLORS = ['#007AFF', '#5AC8FA', '#34C759', '#FF9500', '#FF2D55', '#AF52DE', '#FFCC00', '#8E8E93'];
+const DONUT_COLORS = ['#007AFF', '#5856D6', '#30B0C7', '#5AC8FA', '#8E8E93', '#AEAEB2', '#C7C7CC', '#48484A'];
 
 // ═══════════════ 工具函数 ═══════════════
 function $(id) { return document.getElementById(id); }
@@ -1722,7 +1695,7 @@ async function loadOverview() {
             ]);
             return { data, incomes, expenses, month };
         }, render);
-    } catch(e) { document.getElementById('overviewCards').innerHTML = '<div class="card" style="color:#FF3B30">加载失败: ' + esc(e && e.message ? e.message : JSON.stringify(e)) + '</div>'; console.error('overview err:', e); }
+    } catch(e) { document.getElementById('overviewCards').innerHTML = '<div class="card" style="color:#FF9500">加载失败: ' + esc(e && e.message ? e.message : JSON.stringify(e)) + '</div>'; console.error('overview err:', e); }
 }
 
 function syncChartSeg() {
@@ -2002,8 +1975,8 @@ async function loadExpenses() {
 function fmtMoneyNum(v) { return Number(v || 0).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function fmtMoney(v) { return '¥' + fmtMoneyNum(v); }
 
-// 空状态：小羊 + 一句话（比一行灰字有温度）
-function sheepEmpty(colspan, text) {
+// 空状态：一句居中的短文案
+function emptyRow(colspan, text) {
     return '<tr><td colspan="' + colspan + '" class="empty-cell">' + esc(text) + '</td></tr>';
 }
 
@@ -2121,7 +2094,7 @@ function renderExpenseTable() {
         + (big > 0 && big < total ? ' ｜ 其中大额 ' + fmtMoney(big) : '');
     const tbody = document.querySelector('#expenseTable tbody');
     if (rows.length === 0) {
-        tbody.innerHTML = sheepEmpty(5, LIST_STATE.expense.q ? '没有匹配的记录' : '本月还没有记录');
+        tbody.innerHTML = emptyRow(5, LIST_STATE.expense.q ? '没有匹配的记录' : '本月还没有记录');
     } else {
         tbody.innerHTML = rows.map(r => `
             <tr>
@@ -2144,7 +2117,7 @@ function renderIncomeTable() {
     $('incomeTotal').innerHTML = listRangeText('income') + ' · <b>' + rows.length + '</b> 笔 · 合计 <b>' + fmtMoney(total) + '</b>';
     const tbody = document.querySelector('#incomeTable tbody');
     if (rows.length === 0) {
-        tbody.innerHTML = sheepEmpty(5, LIST_STATE.income.q ? '没有匹配的记录' : '本月还没有记录');
+        tbody.innerHTML = emptyRow(5, LIST_STATE.income.q ? '没有匹配的记录' : '本月还没有记录');
     } else {
         tbody.innerHTML = rows.map(r => `
             <tr>
@@ -2414,7 +2387,7 @@ async function loadFinances() {
         </tr>`;
     }).join('');
     if (data.length === 0) {
-        tbody.innerHTML = sheepEmpty(7, '还没有快照');
+        tbody.innerHTML = emptyRow(7, '还没有快照');
     }
     };
     try {
@@ -2672,7 +2645,7 @@ async function loadElectricities() {
             </tr>`;
         }).join('');
         if (rows.length === 0) {
-            tbody.innerHTML = sheepEmpty(4, '这个周期还没有记录');
+            tbody.innerHTML = emptyRow(4, '这个周期还没有记录');
         }
 
         // 周期总用电 = 周期内各次抄表耗电之和 = 上周期末次抄表 → 本周期末次抄表
@@ -2846,7 +2819,7 @@ async function toggleCatDetail(tr) {
               + '</div>').join('')
             + '</div>';
     } catch (e) {
-        td.innerHTML = '<div class="cat-detail-box" style="color:#FF3B30">明细加载失败：' + esc(e.message || e) + '</div>';
+        td.innerHTML = '<div class="cat-detail-box" style="color:#FF9500">明细加载失败：' + esc(e.message || e) + '</div>';
     }
 }
 
@@ -2876,7 +2849,7 @@ function renderAllExpOverview() {
     const rows = _allExpRows || [];
     if (!rows.length) {
         if (sum) sum.innerHTML = '';
-        el.innerHTML = '<table><tbody>' + sheepEmpty(4, '还没有记录') + '</tbody></table>';
+        el.innerHTML = '<table><tbody>' + emptyRow(4, '还没有记录') + '</tbody></table>';
         return;
     }
     const total = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
@@ -3127,7 +3100,7 @@ function drawTrendChart(canvasId, labels, incData, expData) {
 // 原来「心情」「天气」是两个页面、还都折在"更多"抽屉里，导致经常忘记填；
 // 「纪录」几乎没在用。现在合并成底部导航上的一个「心情」页：心情 + 天气 + 多行描述。
 const MOOD_EMOJI = {1:'😞', 2:'🙁', 3:'😐', 4:'🙂', 5:'😄'};
-const MOOD_COLORS = {1:'#FF3B30', 2:'#FF9500', 3:'#E0B400', 4:'#34C759', 5:'#30B0C7'};
+const MOOD_COLORS = {1:'#8E8E93', 2:'#5AC8FA', 3:'#30B0C7', 4:'#5856D6', 5:'#007AFF'};
 const WEATHER_OPTIONS = [
     { key:'sunny',    emoji:'☀️', label:'晴天', color:'#FFCC00' },
     { key:'cloudy',   emoji:'⛅',  label:'多云', color:'#5AC8FA' },

@@ -7,13 +7,19 @@
   "theme_color": "#F2F2F7",
   "icons": [
     {
-      "src": "sheep-192.png",
+      "src": "mark-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "sheep-64.png",
+      "src": "mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "mark-64.png",
       "sizes": "64x64",
       "type": "image/png"
     }
