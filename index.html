@@ -7,7 +7,7 @@
 <link rel="manifest" href="assets/manifest.json">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/mark-64.png">
 <link rel="apple-touch-icon" href="assets/mark-192.png">
-<title>日知录记账 v1.15.0</title>
+<title>日知录记账 v1.16.0</title>
 <style>
 /* === 日知录 Design System v1.15.0 — iOS 系统灰 + 单一系统蓝 === */
 :root {
@@ -291,6 +291,47 @@ main { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inse
 .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-tertiary); }
 .form-group textarea { resize: vertical; min-height: 86px; }
 .form-actions { display: flex; align-items: flex-end; gap: 8px; }
+
+/* === 收入 · 交易单号（备注旁「单号」按钮，点开才展开两格） === */
+.note-line { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.note-line > input { flex: 1 1 auto; min-width: 0; }
+.tx-toggle {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    min-height: 40px; padding: 0 11px;
+    border: none; border-radius: var(--radius);
+    background: rgba(118,118,128,0.12); color: var(--text-secondary);
+    font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0;
+    white-space: nowrap; cursor: pointer;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.tx-toggle:hover { background: rgba(118,118,128,0.18); }
+.tx-toggle:active { transform: scale(0.97); }
+.tx-toggle[aria-expanded="true"] { background: var(--accent-light); color: var(--accent); }
+.tx-toggle svg { transition: transform 0.24s var(--ease); }
+.tx-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tx-panel {
+    grid-column: 1 / -1;
+    flex: 1 0 100%;                 /* 桌面端整行铺开，把「保存」挤到下一行 */
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 12px; border-radius: var(--radius-md);
+    background: rgba(0,122,255,0.06);
+    box-shadow: inset 0 0 0 1px var(--accent-ring);
+    animation: txPanelIn 0.24s var(--ease) both;
+}
+.tx-panel[hidden] { display: none; }
+.tx-panel .form-group label { font-size: 12px; }
+.tx-panel .form-group input { background: #FFFFFF; letter-spacing: 0.02em; }
+.tx-panel .tx-hint { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.45; color: var(--text-tertiary); letter-spacing: 0; margin-top: -2px; }
+@keyframes txPanelIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+/* 列表备注里的单号标记：列只有 16% 宽，长单号放不下，点它进编辑看全文 */
+.cell-tx-flag {
+    display: block; width: fit-content; margin-top: 3px; padding: 0 4px;
+    border: none; border-radius: 5px;
+    background: var(--accent-light); color: var(--accent);
+    font-family: inherit; font-size: 10.5px; font-weight: 600; letter-spacing: 0;
+    line-height: 17px; height: 17px; white-space: nowrap; cursor: pointer;
+}
+.cell-tx-flag:active { opacity: 0.6; }
 
 /* === 自定义控件（下拉 / 日期） === */
 .custom-select {
@@ -720,6 +761,8 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
     #expenseForm .form-group:nth-child(5),
     #incomeForm .form-group:nth-child(5) { grid-column: 2 / 4; }
     #incLargeWrap { grid-column: 1 / -1; }
+    /* 单号两格在手机上竖着排，输入框才够长 */
+    #incTxPanel { grid-template-columns: 1fr; }
     #expenseForm .form-actions, #incomeForm .form-actions { grid-column: 1 / -1; justify-content: flex-end; margin-top: 4px; }
     #expenseForm label { grid-column: 1 / -1; }
     #expenseForm .form-actions .btn, #incomeForm .form-actions .btn { min-height: 44px; }
@@ -820,7 +863,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
         <button class="sidebar-item drawer-btn" onclick="exportData(); closeMore();">导出备份</button>
         <button class="sidebar-item drawer-btn" onclick="document.getElementById('importFile').click()">导入备份</button>
         <input type="file" id="importFile" class="hidden-input" accept=".json" onchange="importData(this)">
-        <div class="more-drawer-ver" id="appVersionM">v1.15.0</div>
+        <div class="more-drawer-ver" id="appVersionM">v1.16.0</div>
     </div>
 </nav>
 
@@ -945,7 +988,26 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
             </div>
             <div class="form-group"><label>金额</label><input type="number" id="inc_amount" step="0.01" style="width:100px" placeholder="0.00"></div>
             <div class="form-group"><label>时间</label><input type="time" id="inc_time" step="60"></div>
-            <div class="form-group"><label>备注</label><input type="text" id="inc_note" style="width:200px"></div>
+            <div class="form-group"><label>备注</label>
+                <div class="note-line">
+                    <input type="text" id="inc_note" style="width:200px">
+                    <button type="button" class="tx-toggle" id="incTxBtn" onclick="toggleIncTx()" aria-expanded="false" aria-controls="incTxPanel" title="填写交易单号">
+                        单号<svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- 交易单号：默认收起，点上面「单号」才展开 -->
+            <div class="tx-panel" id="incTxPanel" hidden>
+                <div class="form-group">
+                    <label for="inc_tx1">交易单号 1</label>
+                    <input type="text" id="inc_tx1" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" placeholder="数字 / 字母">
+                </div>
+                <div class="form-group">
+                    <label for="inc_tx2">交易单号 2</label>
+                    <input type="text" id="inc_tx2" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" placeholder="数字 / 字母">
+                </div>
+                <div class="tx-hint">只存数字和字母；粘贴时带进来的空格、横杠、全角字符会自动去掉。</div>
+            </div>
             <label id="incLargeWrap" style="display:none;align-items:center;gap:4px;font-size:12.5px;color:var(--text-secondary);cursor:pointer;padding-bottom:10px;white-space:nowrap">
                 <input type="checkbox" id="incLarge" style="width:15px;height:15px;accent-color:var(--accent);cursor:pointer">
                 工资收入（大额）
@@ -960,7 +1022,7 @@ canvas.chart-in { animation: chartIn 0.52s var(--ease) both; }
             <button class="btn btn-cancel btn-sm list-nav" onclick="shiftListMonth(1)">▶</button>
             <button class="btn btn-cancel btn-sm list-all" id="incAllBtn" onclick="toggleListAll('income')">全部</button>
         </div>
-        <input class="list-search" id="incSearch" type="search" placeholder="搜索备注 / 分类 / 金额" oninput="onListSearch('income', this.value)">
+        <input class="list-search" id="incSearch" type="search" placeholder="搜索备注 / 分类 / 金额 / 单号" oninput="onListSearch('income', this.value)">
         <div class="list-sum" id="incomeTotal"></div>
         <div class="table-wrap"><table id="incomeTable"><thead><tr><th>日期</th><th>分类</th><th>金额</th><th>备注</th><th>操作</th></tr></thead><tbody></tbody></table></div>
     </div>
@@ -2074,7 +2136,7 @@ function listFiltered(kind, data) {
     const q = (st.q || '').trim().toLowerCase();
     if (q) {
         rows = rows.filter(r => {
-            const text = [r.description || r.note || '', r.category || '', r.amount, r.date, r.time || ''].join(' ').toLowerCase();
+            const text = [r.description || r.note || '', r.category || '', r.amount, r.date, r.time || '', r.trade_no1 || '', r.trade_no2 || ''].join(' ').toLowerCase();
             return text.indexOf(q) >= 0;
         });
     }
@@ -2124,7 +2186,7 @@ function renderIncomeTable() {
                 <td>${(r.date || '').slice(5)}${r.time ? '<div class="cell-time">' + esc(r.time) + '</div>' : ''}</td>
                 <td>${Number(r.large) === 1 ? '<span style="color:var(--accent);font-weight:600">大额</span> ' : ''}${esc(r.category)}</td>
                 <td class="amount-plus">+${fmtMoneyNum(r.amount)}</td>
-                <td>${esc(r.note)}</td>
+                <td>${esc(r.note)}${incTxTagsHtml(r)}</td>
                 <td>
                     <button class="btn btn-cancel btn-sm" onclick="editIncomeById('${r.id}')">编辑</button>
                     <button class="btn btn-danger btn-sm" onclick="deleteIncome('${r.id}')">删除</button>
@@ -2240,10 +2302,97 @@ async function loadIncomes() {
 
 function editIncomeById(id) {
     const r = _incData.find(x => String(x.id) === String(id));
-    if (r) editIncome(r.id, r.date, r.time || '', r.amount, r.category, r.note || '', r.large);
+    if (r) editIncome(r.id, r.date, r.time || '', r.amount, r.category, r.note || '', r.large, r.trade_no1, r.trade_no2);
+}
+
+// ═══════════ 收入 · 交易单号（备注旁「单号」按钮，点开才展开两格） ═══════════
+// 两个字段 trade_no1 / trade_no2，只收数字和字母。云函数 clean() 不校验列名，
+// 新字段直接进库；导出/导入按整行原样走，后端不用改。
+function incTxInputs() { return ['inc_tx1', 'inc_tx2'].map(id => $(id)).filter(Boolean); }
+
+function incTxClean(v) { return String(v == null ? '' : v).replace(/[^0-9A-Za-z]/g, ''); }
+
+// 一条记录里有效的单号（可能只填了第二个），列表标记按这个顺序判断
+function incTxList(r) {
+    return [r && r.trade_no1, r && r.trade_no2].map(v => String(v == null ? '' : v).trim()).filter(Boolean);
+}
+
+function isIncTxOpen() { const p = $('incTxPanel'); return !!p && !p.hidden; }
+
+function setIncTxOpen(open, focus) {
+    const p = $('incTxPanel'); if (!p) return;
+    p.hidden = !open;
+    const b = $('incTxBtn');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.title = open ? '收起交易单号' : '填写交易单号'; }
+    if (open && focus) { const el = $('inc_tx1'); if (el) setTimeout(() => el.focus(), 0); }
+}
+
+function toggleIncTx() { setIncTxOpen(!isIncTxOpen(), true); }
+
+function readIncTx() {
+    const els = incTxInputs();
+    return [incTxClean(els[0] && els[0].value), incTxClean(els[1] && els[1].value)];
+}
+
+// 编辑已有单号的记录时自动展开；新增时保持收起
+function writeIncTx(v1, v2) {
+    const els = incTxInputs();
+    if (els[0]) els[0].value = incTxClean(v1);
+    if (els[1]) els[1].value = incTxClean(v2);
+    setIncTxOpen(!!(els[0] && els[0].value) || !!(els[1] && els[1].value), false);
+}
+
+function clearIncTx() {
+    incTxInputs().forEach(el => { el.value = ''; });
+    setIncTxOpen(false, false);
+}
+
+// 只留数字字母：粘贴/输入法带进来的空格、横杠、全角字符都清掉，并尽量保住光标
+function incTxSanitize(el) {
+    const raw = el.value;
+    const clean = incTxClean(raw);
+    if (clean === raw) return;
+    let pos = clean.length;
+    if (el.selectionStart != null) {
+        const removed = (raw.slice(0, el.selectionStart).match(/[^0-9A-Za-z]/g) || []).length;
+        pos = Math.max(0, el.selectionStart - removed);
+    }
+    el.value = clean;
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+}
+
+function incTxTagsHtml(r) {
+    const nos = incTxList(r);
+    if (!nos.length) return '';
+    const label = nos.length > 1 ? '单号×2' : '单号';
+    return '<button type="button" class="cell-tx-flag" data-id="' + esc(r.id) + '" title="已存 ' + nos.length + ' 个交易单号，点击编辑查看">' + label + '</button>';
+}
+
+// 点列表里的「单号」标记：填进表单并展开，焦点落到第一格
+function openIncTxRow(id) {
+    if (!_incData.some(x => String(x.id) === String(id))) return;
+    editIncomeById(id);
+    const el = $('inc_tx1');
+    if (el) el.focus();
+}
+
+function bindIncTx() {
+    incTxInputs().forEach(el => {
+        el.addEventListener('input', e => { if (!e.isComposing) incTxSanitize(el); });
+        el.addEventListener('compositionend', () => incTxSanitize(el));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveIncome(); } });
+    });
+    // tbody 每次重渲染只换 innerHTML，监听挂在 tbody 上不会丢
+    const tb = document.querySelector('#incomeTable tbody');
+    if (tb) tb.addEventListener('click', e => {
+        const b = e.target.closest('.cell-tx-flag'); if (!b) return;
+        openIncTxRow(b.getAttribute('data-id'));
+    });
 }
 
 async function saveIncome() {
+    const isUpdate = $('incSaveBtn').textContent === '更新';
+    const [tx1, tx2] = readIncTx();
     const data = {
         date: $('inc_date').value || todayStr(),
         time: $('inc_time').value || '',
@@ -2252,14 +2401,17 @@ async function saveIncome() {
         note: $('inc_note').value,
         large: $('incLarge').checked ? 1 : 0,
     };
+    // 新增时没填就不写这两个字段；更新时两个都写，才能把清空的单号真正清掉
+    if (isUpdate) { data.trade_no1 = tx1; data.trade_no2 = tx2; }
+    else { if (tx1) data.trade_no1 = tx1; if (tx2) data.trade_no2 = tx2; }
     if (!data.amount) { toast('请输入金额', 'error'); return; }
-    const isUpdate = $('incSaveBtn').textContent === '更新';
     const url = isUpdate ? '/api/income/' + STATE._incEditId : '/api/income';
     const method = isUpdate ? 'PUT' : 'POST';
     try {
         const saved = await api(url, {method, body:data});
         toast(isUpdate ? '已更新' : '已保存', 'success');
         $('inc_amount').value = ''; $('inc_note').value = '';
+        clearIncTx();
         $('inc_time').value = nowTimeStr();
         $('incSaveBtn').textContent = '保存';
         $('incCancelBtn').style.display = 'none';
@@ -2279,6 +2431,7 @@ async function saveIncome() {
 
 function cancelIncome() {
     $('inc_amount').value = ''; $('inc_note').value = '';
+    clearIncTx();
     $('incLarge').checked = false;
     $('incLargeWrap').style.display = 'none';
     $('incSaveBtn').textContent = '保存';
@@ -2286,7 +2439,7 @@ function cancelIncome() {
     STATE._incEditId = null;
 }
 
-function editIncome(id, date, time, amount, category, note, large) {
+function editIncome(id, date, time, amount, category, note, large, tx1, tx2) {
     STATE._incEditId = id;
     $('inc_date').value = date;
     syncDateUI('inc_date');
@@ -2295,6 +2448,7 @@ function editIncome(id, date, time, amount, category, note, large) {
     $('inc_category').value = category;
     syncSelUI('inc_category');
     $('inc_note').value = note;
+    writeIncTx(tx1, tx2);
     $('incLarge').checked = Number(large) === 1;   // 兼容旧数据里的字符串 "0" / "1"
     $('incLargeWrap').style.display = 'flex';
     $('incSaveBtn').textContent = '更新';
@@ -3415,6 +3569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('exp_desc').addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();saveExpense();} });
     $('inc_amount').addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();saveIncome();} });
     $('inc_note').addEventListener('keydown', e => { if(e.key==='Enter'){e.preventDefault();saveIncome();} });
+    bindIncTx();                    // 交易单号：只收数字字母、点按钮展开、列表标记回到编辑
 
     // 设置默认日期
     const today = todayStr();
